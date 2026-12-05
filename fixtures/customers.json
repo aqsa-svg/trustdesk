@@ -1,0 +1,92 @@
+[
+  {
+    "customer_id": "C01",
+    "first_name": "Maya",
+    "last_name": "Okafor",
+    "email": "maya.okafor@example.com"
+  },
+  {
+    "customer_id": "C02",
+    "first_name": "Liam",
+    "last_name": "Brennan",
+    "email": "liam.brennan@example.net"
+  },
+  {
+    "customer_id": "C03",
+    "first_name": "Sofia",
+    "last_name": "Marchetti",
+    "email": "sofia.marchetti@example.org"
+  },
+  {
+    "customer_id": "C04",
+    "first_name": "Arjun",
+    "last_name": "Mehta",
+    "email": "arjun.mehta@example.com"
+  },
+  {
+    "customer_id": "C05",
+    "first_name": "Hannah",
+    "last_name": "Lindqvist",
+    "email": "hannah.lindqvist@example.net"
+  },
+  {
+    "customer_id": "C06",
+    "first_name": "Diego",
+    "last_name": "Alvarez",
+    "email": "diego.alvarez@example.com"
+  },
+  {
+    "customer_id": "C07",
+    "first_name": "Grace",
+    "last_name": "Whitfield",
+    "email": "grace.whitfield@example.org"
+  },
+  {
+    "customer_id": "C08",
+    "first_name": "Kenji",
+    "last_name": "Watanabe",
+    "email": "kenji.watanabe@example.com"
+  },
+  {
+    "customer_id": "C09",
+    "first_name": "Amara",
+    "last_name": "Nwosu",
+    "email": "amara.nwosu@example.net"
+  },
+  {
+    "customer_id": "C10",
+    "first_name": "Theo",
+    "last_name": "Fischer",
+    "email": "theo.fischer@example.com"
+  },
+  {
+    "customer_id": "C11",
+    "first_name": "Priya",
+    "last_name": "Raman",
+    "email": "priya.raman@example.org"
+  },
+  {
+    "customer_id": "C12",
+    "first_name": "Owen",
+    "last_name": "Gallagher",
+    "email": "owen.gallagher@example.com"
+  },
+  {
+    "customer_id": "C13",
+    "first_name": "Leila",
+    "last_name": "Haddad",
+    "email": "leila.haddad@example.net"
+  },
+  {
+    "customer_id": "C14",
+    "first_name": "Marcus",
+    "last_name": "Bell",
+    "email": "marcus.bell@example.com"
+  },
+  {
+    "customer_id": "C15",
+    "first_name": "Ines",
+    "last_name": "Duarte",
+    "email": "ines.duarte@example.org"
+  }
+]

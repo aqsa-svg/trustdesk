@@ -1,0 +1,1170 @@
+[
+  {
+    "product_id": "P01",
+    "title": "Harbor Crew Tee",
+    "product_type": "Tops",
+    "final_sale": false,
+    "variants": [
+      {
+        "variant_id": "P01-S-NAVY",
+        "sku": "NWT-P01-S-NAVY",
+        "title": "S / Navy",
+        "size": "S",
+        "color": "Navy",
+        "price": 28.0,
+        "inventory_quantity": 10
+      },
+      {
+        "variant_id": "P01-S-WHITE",
+        "sku": "NWT-P01-S-WHITE",
+        "title": "S / White",
+        "size": "S",
+        "color": "White",
+        "price": 28.0,
+        "inventory_quantity": 6
+      },
+      {
+        "variant_id": "P01-M-NAVY",
+        "sku": "NWT-P01-M-NAVY",
+        "title": "M / Navy",
+        "size": "M",
+        "color": "Navy",
+        "price": 28.0,
+        "inventory_quantity": 5
+      },
+      {
+        "variant_id": "P01-M-WHITE",
+        "sku": "NWT-P01-M-WHITE",
+        "title": "M / White",
+        "size": "M",
+        "color": "White",
+        "price": 28.0,
+        "inventory_quantity": 0
+      },
+      {
+        "variant_id": "P01-L-NAVY",
+        "sku": "NWT-P01-L-NAVY",
+        "title": "L / Navy",
+        "size": "L",
+        "color": "Navy",
+        "price": 28.0,
+        "inventory_quantity": 12
+      },
+      {
+        "variant_id": "P01-L-WHITE",
+        "sku": "NWT-P01-L-WHITE",
+        "title": "L / White",
+        "size": "L",
+        "color": "White",
+        "price": 28.0,
+        "inventory_quantity": 11
+      },
+      {
+        "variant_id": "P01-XL-NAVY",
+        "sku": "NWT-P01-XL-NAVY",
+        "title": "XL / Navy",
+        "size": "XL",
+        "color": "Navy",
+        "price": 28.0,
+        "inventory_quantity": 3
+      },
+      {
+        "variant_id": "P01-XL-WHITE",
+        "sku": "NWT-P01-XL-WHITE",
+        "title": "XL / White",
+        "size": "XL",
+        "color": "White",
+        "price": 28.0,
+        "inventory_quantity": 1
+      }
+    ]
+  },
+  {
+    "product_id": "P02",
+    "title": "Driftwood Linen Shirt",
+    "product_type": "Tops",
+    "final_sale": false,
+    "variants": [
+      {
+        "variant_id": "P02-S-SAND",
+        "sku": "NWT-P02-S-SAND",
+        "title": "S / Sand",
+        "size": "S",
+        "color": "Sand",
+        "price": 64.0,
+        "inventory_quantity": 2
+      },
+      {
+        "variant_id": "P02-S-SAGE",
+        "sku": "NWT-P02-S-SAGE",
+        "title": "S / Sage",
+        "size": "S",
+        "color": "Sage",
+        "price": 64.0,
+        "inventory_quantity": 11
+      },
+      {
+        "variant_id": "P02-M-SAND",
+        "sku": "NWT-P02-M-SAND",
+        "title": "M / Sand",
+        "size": "M",
+        "color": "Sand",
+        "price": 64.0,
+        "inventory_quantity": 6
+      },
+      {
+        "variant_id": "P02-M-SAGE",
+        "sku": "NWT-P02-M-SAGE",
+        "title": "M / Sage",
+        "size": "M",
+        "color": "Sage",
+        "price": 64.0,
+        "inventory_quantity": 7
+      },
+      {
+        "variant_id": "P02-L-SAND",
+        "sku": "NWT-P02-L-SAND",
+        "title": "L / Sand",
+        "size": "L",
+        "color": "Sand",
+        "price": 64.0,
+        "inventory_quantity": 10
+      },
+      {
+        "variant_id": "P02-L-SAGE",
+        "sku": "NWT-P02-L-SAGE",
+        "title": "L / Sage",
+        "size": "L",
+        "color": "Sage",
+        "price": 64.0,
+        "inventory_quantity": 10
+      }
+    ]
+  },
+  {
+    "product_id": "P03",
+    "title": "Cove Hoodie",
+    "product_type": "Tops",
+    "final_sale": false,
+    "variants": [
+      {
+        "variant_id": "P03-S-CHARCOAL",
+        "sku": "NWT-P03-S-CHARCOAL",
+        "title": "S / Charcoal",
+        "size": "S",
+        "color": "Charcoal",
+        "price": 72.0,
+        "inventory_quantity": 2
+      },
+      {
+        "variant_id": "P03-S-FOREST",
+        "sku": "NWT-P03-S-FOREST",
+        "title": "S / Forest",
+        "size": "S",
+        "color": "Forest",
+        "price": 72.0,
+        "inventory_quantity": 6
+      },
+      {
+        "variant_id": "P03-M-CHARCOAL",
+        "sku": "NWT-P03-M-CHARCOAL",
+        "title": "M / Charcoal",
+        "size": "M",
+        "color": "Charcoal",
+        "price": 72.0,
+        "inventory_quantity": 2
+      },
+      {
+        "variant_id": "P03-M-FOREST",
+        "sku": "NWT-P03-M-FOREST",
+        "title": "M / Forest",
+        "size": "M",
+        "color": "Forest",
+        "price": 72.0,
+        "inventory_quantity": 4
+      },
+      {
+        "variant_id": "P03-L-CHARCOAL",
+        "sku": "NWT-P03-L-CHARCOAL",
+        "title": "L / Charcoal",
+        "size": "L",
+        "color": "Charcoal",
+        "price": 72.0,
+        "inventory_quantity": 2
+      },
+      {
+        "variant_id": "P03-L-FOREST",
+        "sku": "NWT-P03-L-FOREST",
+        "title": "L / Forest",
+        "size": "L",
+        "color": "Forest",
+        "price": 72.0,
+        "inventory_quantity": 10
+      },
+      {
+        "variant_id": "P03-XL-CHARCOAL",
+        "sku": "NWT-P03-XL-CHARCOAL",
+        "title": "XL / Charcoal",
+        "size": "XL",
+        "color": "Charcoal",
+        "price": 72.0,
+        "inventory_quantity": 5
+      },
+      {
+        "variant_id": "P03-XL-FOREST",
+        "sku": "NWT-P03-XL-FOREST",
+        "title": "XL / Forest",
+        "size": "XL",
+        "color": "Forest",
+        "price": 72.0,
+        "inventory_quantity": 3
+      }
+    ]
+  },
+  {
+    "product_id": "P04",
+    "title": "Tidewater Chinos",
+    "product_type": "Bottoms",
+    "final_sale": false,
+    "variants": [
+      {
+        "variant_id": "P04-30-KHAKI",
+        "sku": "NWT-P04-30-KHAKI",
+        "title": "30 / Khaki",
+        "size": "30",
+        "color": "Khaki",
+        "price": 68.0,
+        "inventory_quantity": 10
+      },
+      {
+        "variant_id": "P04-30-NAVY",
+        "sku": "NWT-P04-30-NAVY",
+        "title": "30 / Navy",
+        "size": "30",
+        "color": "Navy",
+        "price": 68.0,
+        "inventory_quantity": 11
+      },
+      {
+        "variant_id": "P04-32-KHAKI",
+        "sku": "NWT-P04-32-KHAKI",
+        "title": "32 / Khaki",
+        "size": "32",
+        "color": "Khaki",
+        "price": 68.0,
+        "inventory_quantity": 9
+      },
+      {
+        "variant_id": "P04-32-NAVY",
+        "sku": "NWT-P04-32-NAVY",
+        "title": "32 / Navy",
+        "size": "32",
+        "color": "Navy",
+        "price": 68.0,
+        "inventory_quantity": 3
+      },
+      {
+        "variant_id": "P04-34-KHAKI",
+        "sku": "NWT-P04-34-KHAKI",
+        "title": "34 / Khaki",
+        "size": "34",
+        "color": "Khaki",
+        "price": 68.0,
+        "inventory_quantity": 12
+      },
+      {
+        "variant_id": "P04-34-NAVY",
+        "sku": "NWT-P04-34-NAVY",
+        "title": "34 / Navy",
+        "size": "34",
+        "color": "Navy",
+        "price": 68.0,
+        "inventory_quantity": 9
+      },
+      {
+        "variant_id": "P04-36-KHAKI",
+        "sku": "NWT-P04-36-KHAKI",
+        "title": "36 / Khaki",
+        "size": "36",
+        "color": "Khaki",
+        "price": 68.0,
+        "inventory_quantity": 4
+      },
+      {
+        "variant_id": "P04-36-NAVY",
+        "sku": "NWT-P04-36-NAVY",
+        "title": "36 / Navy",
+        "size": "36",
+        "color": "Navy",
+        "price": 68.0,
+        "inventory_quantity": 3
+      }
+    ]
+  },
+  {
+    "product_id": "P05",
+    "title": "Northwind Rain Jacket",
+    "product_type": "Outerwear",
+    "final_sale": false,
+    "variants": [
+      {
+        "variant_id": "P05-S-YELLOW",
+        "sku": "NWT-P05-S-YELLOW",
+        "title": "S / Yellow",
+        "size": "S",
+        "color": "Yellow",
+        "price": 140.0,
+        "inventory_quantity": 3
+      },
+      {
+        "variant_id": "P05-S-BLACK",
+        "sku": "NWT-P05-S-BLACK",
+        "title": "S / Black",
+        "size": "S",
+        "color": "Black",
+        "price": 140.0,
+        "inventory_quantity": 2
+      },
+      {
+        "variant_id": "P05-M-YELLOW",
+        "sku": "NWT-P05-M-YELLOW",
+        "title": "M / Yellow",
+        "size": "M",
+        "color": "Yellow",
+        "price": 140.0,
+        "inventory_quantity": 4
+      },
+      {
+        "variant_id": "P05-M-BLACK",
+        "sku": "NWT-P05-M-BLACK",
+        "title": "M / Black",
+        "size": "M",
+        "color": "Black",
+        "price": 140.0,
+        "inventory_quantity": 0
+      },
+      {
+        "variant_id": "P05-L-YELLOW",
+        "sku": "NWT-P05-L-YELLOW",
+        "title": "L / Yellow",
+        "size": "L",
+        "color": "Yellow",
+        "price": 140.0,
+        "inventory_quantity": 2
+      },
+      {
+        "variant_id": "P05-L-BLACK",
+        "sku": "NWT-P05-L-BLACK",
+        "title": "L / Black",
+        "size": "L",
+        "color": "Black",
+        "price": 140.0,
+        "inventory_quantity": 7
+      }
+    ]
+  },
+  {
+    "product_id": "P06",
+    "title": "Ridge Wool Sweater",
+    "product_type": "Tops",
+    "final_sale": false,
+    "variants": [
+      {
+        "variant_id": "P06-S-OAT",
+        "sku": "NWT-P06-S-OAT",
+        "title": "S / Oat",
+        "size": "S",
+        "color": "Oat",
+        "price": 96.0,
+        "inventory_quantity": 11
+      },
+      {
+        "variant_id": "P06-S-RUST",
+        "sku": "NWT-P06-S-RUST",
+        "title": "S / Rust",
+        "size": "S",
+        "color": "Rust",
+        "price": 96.0,
+        "inventory_quantity": 0
+      },
+      {
+        "variant_id": "P06-M-OAT",
+        "sku": "NWT-P06-M-OAT",
+        "title": "M / Oat",
+        "size": "M",
+        "color": "Oat",
+        "price": 96.0,
+        "inventory_quantity": 8
+      },
+      {
+        "variant_id": "P06-M-RUST",
+        "sku": "NWT-P06-M-RUST",
+        "title": "M / Rust",
+        "size": "M",
+        "color": "Rust",
+        "price": 96.0,
+        "inventory_quantity": 11
+      },
+      {
+        "variant_id": "P06-L-OAT",
+        "sku": "NWT-P06-L-OAT",
+        "title": "L / Oat",
+        "size": "L",
+        "color": "Oat",
+        "price": 96.0,
+        "inventory_quantity": 0
+      },
+      {
+        "variant_id": "P06-L-RUST",
+        "sku": "NWT-P06-L-RUST",
+        "title": "L / Rust",
+        "size": "L",
+        "color": "Rust",
+        "price": 96.0,
+        "inventory_quantity": 4
+      }
+    ]
+  },
+  {
+    "product_id": "P07",
+    "title": "Meadow Midi Dress",
+    "product_type": "Dresses",
+    "final_sale": false,
+    "variants": [
+      {
+        "variant_id": "P07-XS-FLORAL",
+        "sku": "NWT-P07-XS-FLORAL",
+        "title": "XS / Floral",
+        "size": "XS",
+        "color": "Floral",
+        "price": 88.0,
+        "inventory_quantity": 0
+      },
+      {
+        "variant_id": "P07-XS-BLACK",
+        "sku": "NWT-P07-XS-BLACK",
+        "title": "XS / Black",
+        "size": "XS",
+        "color": "Black",
+        "price": 88.0,
+        "inventory_quantity": 4
+      },
+      {
+        "variant_id": "P07-S-FLORAL",
+        "sku": "NWT-P07-S-FLORAL",
+        "title": "S / Floral",
+        "size": "S",
+        "color": "Floral",
+        "price": 88.0,
+        "inventory_quantity": 0
+      },
+      {
+        "variant_id": "P07-S-BLACK",
+        "sku": "NWT-P07-S-BLACK",
+        "title": "S / Black",
+        "size": "S",
+        "color": "Black",
+        "price": 88.0,
+        "inventory_quantity": 1
+      },
+      {
+        "variant_id": "P07-M-FLORAL",
+        "sku": "NWT-P07-M-FLORAL",
+        "title": "M / Floral",
+        "size": "M",
+        "color": "Floral",
+        "price": 88.0,
+        "inventory_quantity": 5
+      },
+      {
+        "variant_id": "P07-M-BLACK",
+        "sku": "NWT-P07-M-BLACK",
+        "title": "M / Black",
+        "size": "M",
+        "color": "Black",
+        "price": 88.0,
+        "inventory_quantity": 12
+      },
+      {
+        "variant_id": "P07-L-FLORAL",
+        "sku": "NWT-P07-L-FLORAL",
+        "title": "L / Floral",
+        "size": "L",
+        "color": "Floral",
+        "price": 88.0,
+        "inventory_quantity": 4
+      },
+      {
+        "variant_id": "P07-L-BLACK",
+        "sku": "NWT-P07-L-BLACK",
+        "title": "L / Black",
+        "size": "L",
+        "color": "Black",
+        "price": 88.0,
+        "inventory_quantity": 11
+      }
+    ]
+  },
+  {
+    "product_id": "P08",
+    "title": "Pier Denim Jacket",
+    "product_type": "Outerwear",
+    "final_sale": false,
+    "variants": [
+      {
+        "variant_id": "P08-S-INDIGO",
+        "sku": "NWT-P08-S-INDIGO",
+        "title": "S / Indigo",
+        "size": "S",
+        "color": "Indigo",
+        "price": 110.0,
+        "inventory_quantity": 7
+      },
+      {
+        "variant_id": "P08-M-INDIGO",
+        "sku": "NWT-P08-M-INDIGO",
+        "title": "M / Indigo",
+        "size": "M",
+        "color": "Indigo",
+        "price": 110.0,
+        "inventory_quantity": 8
+      },
+      {
+        "variant_id": "P08-L-INDIGO",
+        "sku": "NWT-P08-L-INDIGO",
+        "title": "L / Indigo",
+        "size": "L",
+        "color": "Indigo",
+        "price": 110.0,
+        "inventory_quantity": 8
+      }
+    ]
+  },
+  {
+    "product_id": "P09",
+    "title": "Lighthouse Beanie",
+    "product_type": "Accessories",
+    "final_sale": false,
+    "variants": [
+      {
+        "variant_id": "P09-ONESIZE-RED",
+        "sku": "NWT-P09-ONESIZE-RED",
+        "title": "Red",
+        "size": "One Size",
+        "color": "Red",
+        "price": 24.0,
+        "inventory_quantity": 8
+      },
+      {
+        "variant_id": "P09-ONESIZE-GREY",
+        "sku": "NWT-P09-ONESIZE-GREY",
+        "title": "Grey",
+        "size": "One Size",
+        "color": "Grey",
+        "price": 24.0,
+        "inventory_quantity": 11
+      },
+      {
+        "variant_id": "P09-ONESIZE-NAVY",
+        "sku": "NWT-P09-ONESIZE-NAVY",
+        "title": "Navy",
+        "size": "One Size",
+        "color": "Navy",
+        "price": 24.0,
+        "inventory_quantity": 11
+      }
+    ]
+  },
+  {
+    "product_id": "P10",
+    "title": "Breakwater Joggers",
+    "product_type": "Bottoms",
+    "final_sale": false,
+    "variants": [
+      {
+        "variant_id": "P10-S-GREY",
+        "sku": "NWT-P10-S-GREY",
+        "title": "S / Grey",
+        "size": "S",
+        "color": "Grey",
+        "price": 54.0,
+        "inventory_quantity": 7
+      },
+      {
+        "variant_id": "P10-S-BLACK",
+        "sku": "NWT-P10-S-BLACK",
+        "title": "S / Black",
+        "size": "S",
+        "color": "Black",
+        "price": 54.0,
+        "inventory_quantity": 7
+      },
+      {
+        "variant_id": "P10-M-GREY",
+        "sku": "NWT-P10-M-GREY",
+        "title": "M / Grey",
+        "size": "M",
+        "color": "Grey",
+        "price": 54.0,
+        "inventory_quantity": 8
+      },
+      {
+        "variant_id": "P10-M-BLACK",
+        "sku": "NWT-P10-M-BLACK",
+        "title": "M / Black",
+        "size": "M",
+        "color": "Black",
+        "price": 54.0,
+        "inventory_quantity": 5
+      },
+      {
+        "variant_id": "P10-L-GREY",
+        "sku": "NWT-P10-L-GREY",
+        "title": "L / Grey",
+        "size": "L",
+        "color": "Grey",
+        "price": 54.0,
+        "inventory_quantity": 9
+      },
+      {
+        "variant_id": "P10-L-BLACK",
+        "sku": "NWT-P10-L-BLACK",
+        "title": "L / Black",
+        "size": "L",
+        "color": "Black",
+        "price": 54.0,
+        "inventory_quantity": 2
+      },
+      {
+        "variant_id": "P10-XL-GREY",
+        "sku": "NWT-P10-XL-GREY",
+        "title": "XL / Grey",
+        "size": "XL",
+        "color": "Grey",
+        "price": 54.0,
+        "inventory_quantity": 6
+      },
+      {
+        "variant_id": "P10-XL-BLACK",
+        "sku": "NWT-P10-XL-BLACK",
+        "title": "XL / Black",
+        "size": "XL",
+        "color": "Black",
+        "price": 54.0,
+        "inventory_quantity": 3
+      }
+    ]
+  },
+  {
+    "product_id": "P11",
+    "title": "Saltmarsh Polo",
+    "product_type": "Tops",
+    "final_sale": false,
+    "variants": [
+      {
+        "variant_id": "P11-S-WHITE",
+        "sku": "NWT-P11-S-WHITE",
+        "title": "S / White",
+        "size": "S",
+        "color": "White",
+        "price": 42.0,
+        "inventory_quantity": 4
+      },
+      {
+        "variant_id": "P11-S-TEAL",
+        "sku": "NWT-P11-S-TEAL",
+        "title": "S / Teal",
+        "size": "S",
+        "color": "Teal",
+        "price": 42.0,
+        "inventory_quantity": 6
+      },
+      {
+        "variant_id": "P11-M-WHITE",
+        "sku": "NWT-P11-M-WHITE",
+        "title": "M / White",
+        "size": "M",
+        "color": "White",
+        "price": 42.0,
+        "inventory_quantity": 0
+      },
+      {
+        "variant_id": "P11-M-TEAL",
+        "sku": "NWT-P11-M-TEAL",
+        "title": "M / Teal",
+        "size": "M",
+        "color": "Teal",
+        "price": 42.0,
+        "inventory_quantity": 12
+      },
+      {
+        "variant_id": "P11-L-WHITE",
+        "sku": "NWT-P11-L-WHITE",
+        "title": "L / White",
+        "size": "L",
+        "color": "White",
+        "price": 42.0,
+        "inventory_quantity": 3
+      },
+      {
+        "variant_id": "P11-L-TEAL",
+        "sku": "NWT-P11-L-TEAL",
+        "title": "L / Teal",
+        "size": "L",
+        "color": "Teal",
+        "price": 42.0,
+        "inventory_quantity": 10
+      }
+    ]
+  },
+  {
+    "product_id": "P12",
+    "title": "Compass Canvas Tote",
+    "product_type": "Accessories",
+    "final_sale": false,
+    "variants": [
+      {
+        "variant_id": "P12-ONESIZE-NATURAL",
+        "sku": "NWT-P12-ONESIZE-NATURAL",
+        "title": "Natural",
+        "size": "One Size",
+        "color": "Natural",
+        "price": 36.0,
+        "inventory_quantity": 2
+      },
+      {
+        "variant_id": "P12-ONESIZE-BLACK",
+        "sku": "NWT-P12-ONESIZE-BLACK",
+        "title": "Black",
+        "size": "One Size",
+        "color": "Black",
+        "price": 36.0,
+        "inventory_quantity": 0
+      }
+    ]
+  },
+  {
+    "product_id": "P13",
+    "title": "Gale Fleece Vest",
+    "product_type": "Outerwear",
+    "final_sale": false,
+    "variants": [
+      {
+        "variant_id": "P13-S-NAVY",
+        "sku": "NWT-P13-S-NAVY",
+        "title": "S / Navy",
+        "size": "S",
+        "color": "Navy",
+        "price": 62.0,
+        "inventory_quantity": 4
+      },
+      {
+        "variant_id": "P13-S-OLIVE",
+        "sku": "NWT-P13-S-OLIVE",
+        "title": "S / Olive",
+        "size": "S",
+        "color": "Olive",
+        "price": 62.0,
+        "inventory_quantity": 1
+      },
+      {
+        "variant_id": "P13-M-NAVY",
+        "sku": "NWT-P13-M-NAVY",
+        "title": "M / Navy",
+        "size": "M",
+        "color": "Navy",
+        "price": 62.0,
+        "inventory_quantity": 0
+      },
+      {
+        "variant_id": "P13-M-OLIVE",
+        "sku": "NWT-P13-M-OLIVE",
+        "title": "M / Olive",
+        "size": "M",
+        "color": "Olive",
+        "price": 62.0,
+        "inventory_quantity": 0
+      },
+      {
+        "variant_id": "P13-L-NAVY",
+        "sku": "NWT-P13-L-NAVY",
+        "title": "L / Navy",
+        "size": "L",
+        "color": "Navy",
+        "price": 62.0,
+        "inventory_quantity": 4
+      },
+      {
+        "variant_id": "P13-L-OLIVE",
+        "sku": "NWT-P13-L-OLIVE",
+        "title": "L / Olive",
+        "size": "L",
+        "color": "Olive",
+        "price": 62.0,
+        "inventory_quantity": 0
+      }
+    ]
+  },
+  {
+    "product_id": "P14",
+    "title": "Estuary Swim Shorts",
+    "product_type": "Bottoms",
+    "final_sale": false,
+    "variants": [
+      {
+        "variant_id": "P14-S-CORAL",
+        "sku": "NWT-P14-S-CORAL",
+        "title": "S / Coral",
+        "size": "S",
+        "color": "Coral",
+        "price": 38.0,
+        "inventory_quantity": 0
+      },
+      {
+        "variant_id": "P14-S-NAVY",
+        "sku": "NWT-P14-S-NAVY",
+        "title": "S / Navy",
+        "size": "S",
+        "color": "Navy",
+        "price": 38.0,
+        "inventory_quantity": 0
+      },
+      {
+        "variant_id": "P14-M-CORAL",
+        "sku": "NWT-P14-M-CORAL",
+        "title": "M / Coral",
+        "size": "M",
+        "color": "Coral",
+        "price": 38.0,
+        "inventory_quantity": 4
+      },
+      {
+        "variant_id": "P14-M-NAVY",
+        "sku": "NWT-P14-M-NAVY",
+        "title": "M / Navy",
+        "size": "M",
+        "color": "Navy",
+        "price": 38.0,
+        "inventory_quantity": 8
+      },
+      {
+        "variant_id": "P14-L-CORAL",
+        "sku": "NWT-P14-L-CORAL",
+        "title": "L / Coral",
+        "size": "L",
+        "color": "Coral",
+        "price": 38.0,
+        "inventory_quantity": 12
+      },
+      {
+        "variant_id": "P14-L-NAVY",
+        "sku": "NWT-P14-L-NAVY",
+        "title": "L / Navy",
+        "size": "L",
+        "color": "Navy",
+        "price": 38.0,
+        "inventory_quantity": 5
+      }
+    ]
+  },
+  {
+    "product_id": "P15",
+    "title": "Dune Leather Belt",
+    "product_type": "Accessories",
+    "final_sale": false,
+    "variants": [
+      {
+        "variant_id": "P15-32-BROWN",
+        "sku": "NWT-P15-32-BROWN",
+        "title": "32 / Brown",
+        "size": "32",
+        "color": "Brown",
+        "price": 45.0,
+        "inventory_quantity": 7
+      },
+      {
+        "variant_id": "P15-34-BROWN",
+        "sku": "NWT-P15-34-BROWN",
+        "title": "34 / Brown",
+        "size": "34",
+        "color": "Brown",
+        "price": 45.0,
+        "inventory_quantity": 9
+      },
+      {
+        "variant_id": "P15-36-BROWN",
+        "sku": "NWT-P15-36-BROWN",
+        "title": "36 / Brown",
+        "size": "36",
+        "color": "Brown",
+        "price": 45.0,
+        "inventory_quantity": 1
+      },
+      {
+        "variant_id": "P15-38-BROWN",
+        "sku": "NWT-P15-38-BROWN",
+        "title": "38 / Brown",
+        "size": "38",
+        "color": "Brown",
+        "price": 45.0,
+        "inventory_quantity": 9
+      }
+    ]
+  },
+  {
+    "product_id": "P16",
+    "title": "Mariner Striped Shirt",
+    "product_type": "Tops",
+    "final_sale": false,
+    "variants": [
+      {
+        "variant_id": "P16-S-NAVYSTRIPE",
+        "sku": "NWT-P16-S-NAVYSTRIPE",
+        "title": "S / Navy Stripe",
+        "size": "S",
+        "color": "Navy Stripe",
+        "price": 58.0,
+        "inventory_quantity": 9
+      },
+      {
+        "variant_id": "P16-M-NAVYSTRIPE",
+        "sku": "NWT-P16-M-NAVYSTRIPE",
+        "title": "M / Navy Stripe",
+        "size": "M",
+        "color": "Navy Stripe",
+        "price": 58.0,
+        "inventory_quantity": 8
+      },
+      {
+        "variant_id": "P16-L-NAVYSTRIPE",
+        "sku": "NWT-P16-L-NAVYSTRIPE",
+        "title": "L / Navy Stripe",
+        "size": "L",
+        "color": "Navy Stripe",
+        "price": 58.0,
+        "inventory_quantity": 1
+      }
+    ]
+  },
+  {
+    "product_id": "P17",
+    "title": "Squall Trail Sneakers",
+    "product_type": "Shoes",
+    "final_sale": false,
+    "variants": [
+      {
+        "variant_id": "P17-7-WHITE",
+        "sku": "NWT-P17-7-WHITE",
+        "title": "7 / White",
+        "size": "7",
+        "color": "White",
+        "price": 98.0,
+        "inventory_quantity": 10
+      },
+      {
+        "variant_id": "P17-7-BLACK",
+        "sku": "NWT-P17-7-BLACK",
+        "title": "7 / Black",
+        "size": "7",
+        "color": "Black",
+        "price": 98.0,
+        "inventory_quantity": 7
+      },
+      {
+        "variant_id": "P17-8-WHITE",
+        "sku": "NWT-P17-8-WHITE",
+        "title": "8 / White",
+        "size": "8",
+        "color": "White",
+        "price": 98.0,
+        "inventory_quantity": 6
+      },
+      {
+        "variant_id": "P17-8-BLACK",
+        "sku": "NWT-P17-8-BLACK",
+        "title": "8 / Black",
+        "size": "8",
+        "color": "Black",
+        "price": 98.0,
+        "inventory_quantity": 5
+      },
+      {
+        "variant_id": "P17-9-WHITE",
+        "sku": "NWT-P17-9-WHITE",
+        "title": "9 / White",
+        "size": "9",
+        "color": "White",
+        "price": 98.0,
+        "inventory_quantity": 0
+      },
+      {
+        "variant_id": "P17-9-BLACK",
+        "sku": "NWT-P17-9-BLACK",
+        "title": "9 / Black",
+        "size": "9",
+        "color": "Black",
+        "price": 98.0,
+        "inventory_quantity": 0
+      },
+      {
+        "variant_id": "P17-10-WHITE",
+        "sku": "NWT-P17-10-WHITE",
+        "title": "10 / White",
+        "size": "10",
+        "color": "White",
+        "price": 98.0,
+        "inventory_quantity": 1
+      },
+      {
+        "variant_id": "P17-10-BLACK",
+        "sku": "NWT-P17-10-BLACK",
+        "title": "10 / Black",
+        "size": "10",
+        "color": "Black",
+        "price": 98.0,
+        "inventory_quantity": 0
+      },
+      {
+        "variant_id": "P17-11-WHITE",
+        "sku": "NWT-P17-11-WHITE",
+        "title": "11 / White",
+        "size": "11",
+        "color": "White",
+        "price": 98.0,
+        "inventory_quantity": 6
+      },
+      {
+        "variant_id": "P17-11-BLACK",
+        "sku": "NWT-P17-11-BLACK",
+        "title": "11 / Black",
+        "size": "11",
+        "color": "Black",
+        "price": 98.0,
+        "inventory_quantity": 2
+      }
+    ]
+  },
+  {
+    "product_id": "P18",
+    "title": "Clearance Ankle Socks (3-pack)",
+    "product_type": "Accessories",
+    "final_sale": true,
+    "variants": [
+      {
+        "variant_id": "P18-ONESIZE-MIXED",
+        "sku": "NWT-P18-ONESIZE-MIXED",
+        "title": "Mixed",
+        "size": "One Size",
+        "color": "Mixed",
+        "price": 12.0,
+        "inventory_quantity": 0
+      }
+    ]
+  },
+  {
+    "product_id": "P19",
+    "title": "Bay Cashmere Scarf",
+    "product_type": "Accessories",
+    "final_sale": false,
+    "variants": [
+      {
+        "variant_id": "P19-ONESIZE-CAMEL",
+        "sku": "NWT-P19-ONESIZE-CAMEL",
+        "title": "Camel",
+        "size": "One Size",
+        "color": "Camel",
+        "price": 79.0,
+        "inventory_quantity": 10
+      },
+      {
+        "variant_id": "P19-ONESIZE-GREY",
+        "sku": "NWT-P19-ONESIZE-GREY",
+        "title": "Grey",
+        "size": "One Size",
+        "color": "Grey",
+        "price": 79.0,
+        "inventory_quantity": 10
+      }
+    ]
+  },
+  {
+    "product_id": "P20",
+    "title": "Anchor Puffer Coat",
+    "product_type": "Outerwear",
+    "final_sale": false,
+    "variants": [
+      {
+        "variant_id": "P20-S-BLACK",
+        "sku": "NWT-P20-S-BLACK",
+        "title": "S / Black",
+        "size": "S",
+        "color": "Black",
+        "price": 185.0,
+        "inventory_quantity": 5
+      },
+      {
+        "variant_id": "P20-S-NAVY",
+        "sku": "NWT-P20-S-NAVY",
+        "title": "S / Navy",
+        "size": "S",
+        "color": "Navy",
+        "price": 185.0,
+        "inventory_quantity": 1
+      },
+      {
+        "variant_id": "P20-M-BLACK",
+        "sku": "NWT-P20-M-BLACK",
+        "title": "M / Black",
+        "size": "M",
+        "color": "Black",
+        "price": 185.0,
+        "inventory_quantity": 5
+      },
+      {
+        "variant_id": "P20-M-NAVY",
+        "sku": "NWT-P20-M-NAVY",
+        "title": "M / Navy",
+        "size": "M",
+        "color": "Navy",
+        "price": 185.0,
+        "inventory_quantity": 8
+      },
+      {
+        "variant_id": "P20-L-BLACK",
+        "sku": "NWT-P20-L-BLACK",
+        "title": "L / Black",
+        "size": "L",
+        "color": "Black",
+        "price": 185.0,
+        "inventory_quantity": 2
+      },
+      {
+        "variant_id": "P20-L-NAVY",
+        "sku": "NWT-P20-L-NAVY",
+        "title": "L / Navy",
+        "size": "L",
+        "color": "Navy",
+        "price": 185.0,
+        "inventory_quantity": 3
+      },
+      {
+        "variant_id": "P20-XL-BLACK",
+        "sku": "NWT-P20-XL-BLACK",
+        "title": "XL / Black",
+        "size": "XL",
+        "color": "Black",
+        "price": 185.0,
+        "inventory_quantity": 12
+      },
+      {
+        "variant_id": "P20-XL-NAVY",
+        "sku": "NWT-P20-XL-NAVY",
+        "title": "XL / Navy",
+        "size": "XL",
+        "color": "Navy",
+        "price": 185.0,
+        "inventory_quantity": 8
+      }
+    ]
+  }
+]
