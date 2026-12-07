@@ -165,13 +165,18 @@ class SupportTools:
         items = []
         for li in order.line_items:
             product = self.store.get_product(li.product_id)
-            options = []
-            if product:
-                options = [
-                    {"variant_id": v.variant_id, "title": v.title, "in_stock": v.inventory_quantity > 0}
-                    for v in product.variants
-                    if v.variant_id != li.variant_id
-                ]
+            others = [v for v in (product.variants if product else []) if v.variant_id != li.variant_id]
+            # Two explicit lists (not a flag per option): small models misread flags in long lists.
+            options = {
+                "in_stock": [
+                    {"variant_id": v.variant_id, "title": v.title} for v in others if v.inventory_quantity > 0
+                ],
+                "out_of_stock": [
+                    {"variant_id": v.variant_id, "title": v.title}
+                    for v in others
+                    if v.inventory_quantity <= 0
+                ],
+            }
             items.append(
                 {
                     "line_item_id": li.line_item_id,

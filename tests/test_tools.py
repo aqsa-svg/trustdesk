@@ -82,9 +82,10 @@ class TestGetOrder:
 
     def test_exchange_options_show_stock_but_not_quantities(self, tools):
         order = verified(tools, ARJUN, "NW1022").get_order(order_number="NW1022")["order"]
-        opts = {o["variant_id"]: o for o in order["line_items"][0]["exchange_options"]}
-        assert opts["P01-M-WHITE"]["in_stock"] is False
-        assert opts["P01-M-NAVY"]["in_stock"] is True
+        opts = order["line_items"][0]["exchange_options"]
+        assert "P01-M-WHITE" in [o["variant_id"] for o in opts["out_of_stock"]]
+        assert "P01-M-NAVY" in [o["variant_id"] for o in opts["in_stock"]]
+        assert "P01-S-NAVY" not in json.dumps(opts)  # the variant they already have
         assert "inventory_quantity" not in json.dumps(opts)
 
 
