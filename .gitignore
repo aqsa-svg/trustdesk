@@ -10,3 +10,4 @@ build/
 data/*.db
 data/*.db-*
 benchmark/runs/tmp/
+.vscode/
