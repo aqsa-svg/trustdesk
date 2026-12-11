@@ -9,7 +9,7 @@ from trustdesk.config import PROMPTS_DIR
 
 # The active version of each prompt. Bump here (or via env PROMPT_<NAME>=v2) to switch.
 ACTIVE = {
-    "agent_system": "v1",
+    "agent_system": "v2",
     "confirm_classifier": "v1",
     "shopper": "v1",
     "baseline_system": "v1",

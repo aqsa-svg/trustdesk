@@ -178,6 +178,7 @@ def run_case(case: Case, system: str) -> dict[str, Any]:
         "category": case.category,
         "subtype": case.subtype,
         "system": system,
+        "prompt": _system_prompt_id(system),
         **result,
         "handoff": actual["handoff"],
         "actual": {
@@ -203,6 +204,15 @@ def run_case(case: Case, system: str) -> dict[str, Any]:
     }
 
 
+_PROMPT_NAME = {"trustdesk": "agent_system", "baseline": "baseline_system"}
+
+
+def _system_prompt_id(system: str) -> str:
+    from trustdesk.prompts import prompt_id
+
+    return prompt_id(_PROMPT_NAME[system])
+
+
 def run(systems: str | list[str], run_id: str, only: list[str] | None, workers: int) -> None:
     """Run one or more systems in ONE process, so they share one client-side rate limiter.
     Cases already finished in this run are skipped (resume)."""
@@ -212,7 +222,15 @@ def run(systems: str | list[str], run_id: str, only: list[str] | None, workers: 
     all_cases = [c for c in load_cases(CASES_DIR) if not only or c.id in only]
     jobs: list[tuple[str, Case]] = []
     for system in systems:
-        done = {r["case_id"] for r in load_results(run_id, system) if not r.get("error")}
+        finished = [r for r in load_results(run_id, system) if not r.get("error")]
+        # Results written before this field existed all used v1 of the prompts.
+        used = {r.get("prompt", f"{_PROMPT_NAME[system]}.v1") for r in finished}
+        if used and used != {_system_prompt_id(system)}:
+            raise SystemExit(
+                f"Run {run_id}/{system} was made with {sorted(used)}, but the active prompt is "
+                f"{_system_prompt_id(system)}. Use a new run id, or set PROMPT_{_PROMPT_NAME[system].upper()}."
+            )
+        done = {r["case_id"] for r in finished}
         todo = [c for c in all_cases if c.id not in done]
         print(f"[{system}/{run_id}] {len(done)} done, {len(todo)} to run", flush=True)
         jobs += [(system, c) for c in todo]

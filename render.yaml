@@ -1,0 +1,28 @@
+# Render Blueprint: one free web service built from the Dockerfile.
+# Secrets marked `sync: false` are entered in the Render dashboard, never committed.
+services:
+  - type: web
+    name: trustdesk
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: AGENT_MODEL
+        value: gemini-3.5-flash-lite
+      - key: SHOPPER_MODEL
+        value: gemma-4-31b-it
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OWNER_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: GITHUB_REPO_URL
+        sync: false
+      - key: RATE_LIMIT_PER_HOUR
+        value: "30"
+      - key: DAILY_SPEND_CAP_USD
+        value: "0.50"
