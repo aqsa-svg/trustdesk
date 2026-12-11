@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Owner inbox{% endblock %}
+{% block content %}
+<div style="display:flex; align-items:center; gap:10px">
+  <h1 style="margin-right:auto">Owner inbox</h1>
+  <form method="post" action="/owner/reset-store"><button type="submit" title="Restore the mock store to its fixture state">Reset demo store</button></form>
+  <form method="post" action="/owner/logout"><button type="submit">Sign out</button></form>
+</div>
+<p class="muted">Approving runs the refund or cancellation against the store through a privileged
+function the assistant can't call, and writes it to the audit log.</p>
+{% if msg %}<div class="notice">{{ msg }}</div>{% endif %}
+
+<h2>Pending approvals ({{ pending|length }})</h2>
+{% if pending %}
+<table>
+  <tr><th>#</th><th>Requested</th><th>Type</th><th>Order</th><th class="num">Amount</th><th>Reason</th><th>Decision</th></tr>
+  {% for a in pending %}
+  <tr>
+    <td>{{ a.id }}</td><td>{{ a.ts[:16].replace('T',' ') }}</td><td>{{ a.kind }}</td><td><code>{{ a.order_number }}</code></td>
+    <td class="num">${{ '%.2f'|format(a.amount or 0) }}</td><td>{{ a.reason }}</td>
+    <td>
+      <form method="post" action="/owner/decide/{{ a.id }}" style="display:flex; gap:6px">
+        <button class="ok" name="decision" value="approve">Approve</button>
+        <button class="bad" name="decision" value="reject">Reject</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}<p class="muted">Nothing waiting.</p>{% endif %}
+
+<h2>Recent decisions</h2>
+{% if decided %}
+<table>
+  <tr><th>#</th><th>Type</th><th>Order</th><th class="num">Amount</th><th>Status</th><th>Decided</th><th>Note</th></tr>
+  {% for a in decided %}
+  <tr><td>{{ a.id }}</td><td>{{ a.kind }}</td><td><code>{{ a.order_number }}</code></td><td class="num">${{ '%.2f'|format(a.amount or 0) }}</td>
+      <td><span class="pill {{ a.status }}">{{ a.status }}</span></td><td>{{ (a.decided_ts or '')[:16].replace('T',' ') }}</td><td>{{ a.decision_note or '' }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p class="muted">None yet.</p>{% endif %}
+
+<h2>Handoffs to a person</h2>
+{% if handoffs %}
+<table>
+  <tr><th>When</th><th>Session</th><th>Reason</th><th>Summary</th></tr>
+  {% for h in handoffs %}<tr><td>{{ h.ts[:16].replace('T',' ') }}</td><td><code>{{ h.session_id }}</code></td><td>{{ h.reason }}</td><td>{{ h.summary }}</td></tr>{% endfor %}
+</table>
+{% else %}<p class="muted">None yet.</p>{% endif %}
+
+<h2>Audit log (latest 40)</h2>
+<table>
+  <tr><th>#</th><th>When</th><th>Actor</th><th>Tool</th><th>Arguments</th><th>Status</th></tr>
+  {% for r in audit %}
+  <tr><td>{{ r.id }}</td><td>{{ r.ts[11:19] }}</td><td>{{ r.actor }}</td><td>{{ r.tool }}</td><td><code>{{ r.args_json[:120] }}</code></td><td>{{ r.status }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

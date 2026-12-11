@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Report{% endblock %}
+{% block content %}
+<style> .doc table { margin:8px 0 18px; } .doc pre { background:#eef0f4; padding:10px; overflow:auto; } </style>
+<div class="doc card">{{ body|safe }}</div>
+{% endblock %}

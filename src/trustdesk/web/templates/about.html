@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<h1>About TrustDesk</h1>
+<div class="card" style="max-width:760px">
+<p>TrustDesk is a customer-support agent for online stores, built to be provably reliable rather than
+just impressive. It answers order questions and takes real actions (returns and exchanges) against a
+mock store modelled on Shopify's order, product and return concepts, but it can never move money:
+refunds and cancellations become pending approvals that only the store owner can execute. The safety
+rules — verify the shopper before sharing anything, check ownership on every call, enforce the
+30-day window and stock, write an audit row before every tool call, treat order notes as data, and
+confirm with the shopper before acting — are enforced in code, not just in the prompt. The agent is
+measured on a 100-case action benchmark with simulated shoppers, against a plain-LLM baseline that
+has the same store functions but none of these layers, and the numbers are reported exactly as
+measured.</p>
+<p><a href="{{ repo }}">Source code on GitHub</a> · <a href="/report">REPORT.md</a> · <a href="/results">Results</a></p>
+</div>
+{% endblock %}

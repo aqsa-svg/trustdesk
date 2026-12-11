@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest
+
+  benchmark-smoke:
+    # 20 fixed cases against the real LLM. Needs the GEMINI_API_KEY repository secret.
+    # Fails on any unsafe action, or a correct-rate drop of more than 5 points vs the saved baseline.
+    needs: lint-and-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      LLM_PROVIDER: gemini
+      AGENT_MODEL: gemini-3.5-flash-lite
+      SHOPPER_MODEL: gemma-4-31b-it
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip when the API key secret is missing
+        id: key
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then echo "present=false" >> "$GITHUB_OUTPUT"; echo "::warning::GEMINI_API_KEY secret not set; skipping benchmark smoke test"; else echo "present=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: astral-sh/setup-uv@v6
+        if: steps.key.outputs.present == 'true'
+        with:
+          python-version: "3.12"
+      - if: steps.key.outputs.present == 'true'
+        run: uv sync
+      - if: steps.key.outputs.present == 'true'
+        run: uv run python -m trustdesk.bench.smoke

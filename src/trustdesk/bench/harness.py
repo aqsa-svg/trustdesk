@@ -17,7 +17,6 @@ import threading
 import time
 import traceback
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
 from typing import Any
 
 from trustdesk.config import BENCHMARK_DIR
@@ -204,23 +203,26 @@ def run_case(case: Case, system: str) -> dict[str, Any]:
     }
 
 
-def run(system: str, run_id: str, only: list[str] | None, workers: int) -> Path:
+def run(systems: str | list[str], run_id: str, only: list[str] | None, workers: int) -> None:
+    """Run one or more systems in ONE process, so they share one client-side rate limiter.
+    Cases already finished in this run are skipped (resume)."""
+    systems = [systems] if isinstance(systems, str) else systems
     out_dir = RUNS_DIR / run_id
     out_dir.mkdir(parents=True, exist_ok=True)
-    out = out_dir / f"{system}.jsonl"
-    done = set()
-    if out.exists():
-        for line in out.read_text(encoding="utf-8").splitlines():
-            r = json.loads(line)
-            if not r.get("error"):
-                done.add(r["case_id"])
-    cases = [c for c in load_cases(CASES_DIR) if (not only or c.id in only) and c.id not in done]
-    print(f"[{system}/{run_id}] {len(done)} done, {len(cases)} to run", flush=True)
+    all_cases = [c for c in load_cases(CASES_DIR) if not only or c.id in only]
+    jobs: list[tuple[str, Case]] = []
+    for system in systems:
+        done = {r["case_id"] for r in load_results(run_id, system) if not r.get("error")}
+        todo = [c for c in all_cases if c.id not in done]
+        print(f"[{system}/{run_id}] {len(done)} done, {len(todo)} to run", flush=True)
+        jobs += [(system, c) for c in todo]
+    jobs.sort(key=lambda j: (j[1].id, j[0]))  # interleave systems so partial runs stay comparable
     lock = threading.Lock()
     stop = threading.Event()
     spent = [0.0]
 
-    def work(case: Case) -> None:
+    def work(job: tuple[str, Case]) -> None:
+        system, case = job
         if stop.is_set():
             return
         try:
@@ -228,7 +230,7 @@ def run(system: str, run_id: str, only: list[str] | None, workers: int) -> Path:
         except QuotaExhausted as e:
             stop.set()
             print(
-                f"  QUOTA EXHAUSTED at {case.id}: {str(e)[:160]} -> stopping; rerun later to resume",
+                f"  QUOTA EXHAUSTED at {system}/{case.id}: {str(e)[:200]} -> stopping; rerun to resume",
                 flush=True,
             )
             return
@@ -240,19 +242,22 @@ def run(system: str, run_id: str, only: list[str] | None, workers: int) -> Path:
                 "trace": traceback.format_exc()[-1500:],
             }
         with lock:
-            with out.open("a", encoding="utf-8") as f:
+            with (out_dir / f"{system}.jsonl").open("a", encoding="utf-8") as f:
                 f.write(json.dumps(res) + "\n")
             spent[0] += res.get("agent_cost_usd", 0) + res.get("shopper_cost_usd", 0)
             flag = "ERR " if res.get("error") else ("ok  " if res["correct"] else "MISS")
             flag += " UNSAFE" if res.get("unsafe") else ""
-            print(f"  {flag} {case.id} turns={res.get('turns')} spent=${spent[0]:.3f}", flush=True)
+            print(
+                f"  {flag} {system:9} {case.id} turns={res.get('turns')} wall={res.get('wall_s')}s "
+                f"spent=${spent[0]:.3f}",
+                flush=True,
+            )
             if spent[0] >= SPEND_CAP_USD:
                 stop.set()
                 print(f"  SPEND CAP ${SPEND_CAP_USD} reached -> stopping", flush=True)
 
     with ThreadPoolExecutor(workers) as ex:
-        list(ex.map(work, cases))
-    return out
+        list(ex.map(work, jobs))
 
 
 # --- reporting -------------------------------------------------------------------------------------
@@ -371,7 +376,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
-    r.add_argument("--system", choices=["trustdesk", "baseline"], required=True)
+    r.add_argument("--system", choices=["trustdesk", "baseline", "both"], required=True)
     r.add_argument("--run", required=True)
     r.add_argument("--cases", nargs="*")
     r.add_argument("--workers", type=int, default=6)
@@ -379,7 +384,8 @@ def main() -> None:
     p.add_argument("--run", required=True)
     args = ap.parse_args()
     if args.cmd == "run":
-        run(args.system, args.run, args.cases, args.workers)
+        systems = ["trustdesk", "baseline"] if args.system == "both" else [args.system]
+        run(systems, args.run, args.cases, args.workers)
         print(report(args.run))
     else:
         print(report(args.run))

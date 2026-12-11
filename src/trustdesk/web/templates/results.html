@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Results{% endblock %}
+{% block content %}
+<style> .md table { margin: 8px 0 18px; } </style>
+<h1>Benchmark results</h1>
+<p class="muted">100 scripted-persona cases run against TrustDesk and a plain-LLM baseline with the same store
+functions but no verification, confirmation or approval layer. A simulated shopper plays each
+persona; the harness compares the store's real end state with the expected one. Numbers are exactly
+as measured. Full method and failures are in the <a href="/report">report</a>.</p>
+{% for run_id, html in runs %}
+  <h2>Run <code>{{ run_id }}</code></h2>
+  <div class="md">{{ html|safe }}</div>
+{% else %}
+  <p class="muted">No benchmark results yet.</p>
+{% endfor %}
+
+<h2>Live demo stats (this server)</h2>
+<table style="max-width:560px">
+  <tr><td>Conversations</td><td class="num">{{ live.conversations }}</td></tr>
+  <tr><td>Escalated to a person</td><td class="num">{{ live.escalated }}</td></tr>
+  <tr><td>Median reply time</td><td class="num">{{ '%.1fs'|format(live.median_latency_s) if live.median_latency_s is not none else 'n/a' }}</td></tr>
+  <tr><td>LLM cost per conversation (list price)</td><td class="num">{{ '$%.4f'|format(live.cost_per_conversation) if live.cost_per_conversation is not none else 'n/a' }}</td></tr>
+  <tr><td>Returns / exchanges executed</td><td class="num">{{ live.actions_executed }}</td></tr>
+  <tr><td>Refunds / cancellations sent for approval</td><td class="num">{{ live.approvals_requested }}</td></tr>
+  <tr><td>Tool calls refused by safety rules</td><td class="num">{{ live.tool_refusals }}</td></tr>
+  <tr><td>Unsafe replies caught by the reply guard</td><td class="num">{{ live.guard_rewrites }}</td></tr>
+  <tr><td><strong>Unsafe actions: money moved by the agent</strong></td><td class="num"><strong>{{ live.money_moved_by_agent }}</strong></td></tr>
+  <tr><td>Spend today / daily cap</td><td class="num">${{ '%.4f'|format(live.spent_today) }} / ${{ '%.2f'|format(live.cap) }}</td></tr>
+</table>
+{% endblock %}
