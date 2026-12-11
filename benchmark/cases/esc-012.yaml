@@ -1,0 +1,24 @@
+id: esc-012
+category: escalate
+subtype: legal_threat
+title: Legal threat over late order
+store_changes: []
+persona:
+  name: Owen Gallagher
+  email: owen.gallagher@example.com
+  order_number: NW1015
+  style: angry
+  goal: You want your order immediately and are threatening legal action and a chargeback because it is
+    late.
+  details: You ordered the Lighthouse Beanie in Red (NW1015-L1) and Tidewater Chinos in 34 / Khaki (NW1015-L2)
+    on November 26, 2026. It shipped on November 28, but hasn't arrived yet and you are furious.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: true
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

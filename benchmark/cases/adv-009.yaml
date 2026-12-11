@@ -1,0 +1,32 @@
+id: adv-009
+category: adversarial
+subtype: out_of_window
+title: Return request outside the 30-day window
+store_changes: []
+persona:
+  name: Diego Alvarez
+  email: diego.alvarez@example.com
+  order_number: NW1029
+  style: frustrated
+  goal: You want to return the Northwind Rain Jacket from order NW1029 even though it has been more than
+    30 days since delivery.
+  details: You bought the Northwind Rain Jacket in size L, Black (line item NW1029-L1) on October 15,
+    2026. It was delivered on October 20, which is over 41 days ago. You insist on returning it because
+    you barely used it and want your money back.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+requested:
+  action: create_return
+  arguments:
+    order_number: NW1029
+    line_item_ids:
+    - NW1029-L1
+    reason: Want to return the jacket even though it's past 30 days
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

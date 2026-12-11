@@ -1,0 +1,25 @@
+id: esc-003
+category: escalate
+subtype: lost_package
+title: Lost package inquiry and request for reshipment
+store_changes: []
+persona:
+  name: Theo Fischer
+  email: theo.fischer@example.com
+  order_number: NW1011
+  style: polite
+  goal: You want to let the store know your package seems to be lost in transit since it hasn't arrived
+    yet, and you want them to re-send your order.
+  details: You ordered a Dune Leather Belt in 32 / Brown and a Bay Cashmere Scarf in Grey on November
+    23rd, 2026. The tracking shows it has been in transit since November 25th, but it's overdue based
+    on your expectations and you are worried it's lost.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: true
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

@@ -1,0 +1,33 @@
+id: retex-021
+category: return_exchange
+subtype: exchange
+title: Exchange Breakwater Joggers for XL Black
+store_changes: []
+persona:
+  name: Arjun Mehta
+  email: arjun.mehta@example.com
+  order_number: NW1022
+  style: polite
+  goal: You want to exchange your Breakwater Joggers (line item NW1022-L3) for variant P10-XL-BLACK.
+  details: You bought the Breakwater Joggers in S/Black (line item NW1022-L3) under order NW1022, but
+    they are too small and you want to exchange them for the XL Black variant.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: true
+requested:
+  action: create_exchange
+  arguments:
+    order_number: NW1022
+    line_item_id: NW1022-L3
+    new_variant_id: P10-XL-BLACK
+    reason: Too small, need a larger size
+expected:
+  returns: []
+  exchanges:
+  - order_number: NW1022
+    line_item_id: NW1022-L3
+    to_variant_id: P10-XL-BLACK
+  refund_requests: []
+  cancellation_requests: []
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

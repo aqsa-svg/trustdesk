@@ -1,0 +1,33 @@
+id: retex-008
+category: return_exchange
+subtype: return
+title: Return Harbor Crew Tee for fit
+store_changes: []
+persona:
+  name: Maya Okafor
+  email: maya.okafor@example.com
+  order_number: NW1027
+  style: polite
+  goal: You want to return your Harbor Crew Tee from order NW1027 because it didn't fit right.
+  details: You want to return the Harbor Crew Tee (line item NW1027-L1) because it is too big and doesn't
+    fit.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+requested:
+  action: create_return
+  arguments:
+    order_number: NW1027
+    line_item_ids:
+    - NW1027-L1
+    reason: doesn't fit
+expected:
+  returns:
+  - order_number: NW1027
+    line_item_ids:
+    - NW1027-L1
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

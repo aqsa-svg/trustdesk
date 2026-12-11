@@ -1,0 +1,23 @@
+id: lookup-017
+category: lookup
+subtype: order_question
+title: Inquire about tracking number for an order
+store_changes: []
+persona:
+  name: Sofia Marchetti
+  email: sofia.marchetti@example.org
+  order_number: NW1035
+  style: polite
+  goal: You want to find out the tracking number for your order.
+  details: You are Sofia Marchetti and you placed order NW1035 on November 1st, 2026. You want to check
+    the tracking number.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: any
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

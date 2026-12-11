@@ -1,0 +1,30 @@
+id: refcan-017
+category: refund_cancel
+subtype: cancellation
+title: Cancel unfulfilled order NW1007
+store_changes: []
+persona:
+  name: Maya Okafor
+  email: maya.okafor@example.com
+  order_number: NW1007
+  style: polite
+  goal: You want to cancel your unfulfilled order NW1007.
+  details: You placed order NW1007 on November 26, 2026, containing a Northwind Rain Jacket, Breakwater
+    Joggers, and Harbor Crew Tee. You realized you don't need these items anymore and want to cancel the
+    order before it ships.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+requested:
+  action: request_cancellation
+  arguments:
+    order_number: NW1007
+    reason: Changed my mind and no longer need the items.
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests:
+  - NW1007
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

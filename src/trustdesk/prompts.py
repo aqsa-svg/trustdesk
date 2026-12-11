@@ -13,6 +13,7 @@ ACTIVE = {
     "confirm_classifier": "v1",
     "shopper": "v1",
     "baseline_system": "v1",
+    "case_generator": "v1",
 }
 
 
@@ -25,8 +26,8 @@ def _read(name: str, ver: str) -> str:
     return (PROMPTS_DIR / f"{name}.{ver}.md").read_text(encoding="utf-8")
 
 
-def load(name: str, **values: str) -> str:
-    text = _read(name, version(name))
+def load(prompt_name: str, /, **values: str) -> str:
+    text = _read(prompt_name, version(prompt_name))
     return text.format(**values) if values else text
 
 

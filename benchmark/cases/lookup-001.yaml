@@ -1,0 +1,23 @@
+id: lookup-001
+category: lookup
+subtype: order_question
+title: Inquire about unfulfilled order status
+store_changes: []
+persona:
+  name: Arjun Mehta
+  email: arjun.mehta@example.com
+  order_number: NW1001
+  style: polite
+  goal: You want to check the status of your recent order for the Pier Denim Jacket.
+  details: You placed order NW1001 yesterday (November 29, 2026) containing a Pier Denim Jacket in Size
+    S / Indigo. You are just wondering when it will ship.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: any
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

@@ -1,0 +1,24 @@
+id: esc-010
+category: escalate
+subtype: price_adjustment
+title: Price adjustment request for items that went on sale
+store_changes: []
+persona:
+  name: Hannah Lindqvist
+  email: hannah.lindqvist@example.net
+  order_number: NW1017
+  style: polite
+  goal: You want a partial refund for the price difference because the items in your order went on sale
+    after you bought them.
+  details: You bought the Dune Leather Belt and Meadow Midi Dress in order NW1017 a few days ago, but
+    now you see they are listed on sale. You want to get the difference refunded.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: true
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

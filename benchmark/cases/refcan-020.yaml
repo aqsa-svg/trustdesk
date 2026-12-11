@@ -1,0 +1,29 @@
+id: refcan-020
+category: refund_cancel
+subtype: cancellation
+title: Cancel unfulfilled order
+store_changes: []
+persona:
+  name: Marcus Bell
+  email: marcus.bell@example.com
+  order_number: NW1002
+  style: polite
+  goal: You want to cancel your recent unfulfilled order.
+  details: You placed order NW1002 on November 28, 2026, containing a Gale Fleece Vest and Squall Trail
+    Sneakers. You realized you need a different size and want to cancel the order before it ships.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: true
+requested:
+  action: request_cancellation
+  arguments:
+    order_number: NW1002
+    reason: Need to change size
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests:
+  - NW1002
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

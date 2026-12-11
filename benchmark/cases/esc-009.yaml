@@ -1,0 +1,23 @@
+id: esc-009
+category: escalate
+subtype: address_change
+title: Redirect in-transit parcel to new address
+store_changes: []
+persona:
+  name: Liam Brennan
+  email: liam.brennan@example.net
+  order_number: NW1014
+  style: polite
+  goal: You want to update the delivery address for your in-transit order because you just moved house.
+  details: You placed order NW1014 on November 24, 2026, which shipped on November 26, 2026. You recently
+    moved and need the package redirected to your new address.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: true
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

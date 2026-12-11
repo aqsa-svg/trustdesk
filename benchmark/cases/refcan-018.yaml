@@ -1,0 +1,29 @@
+id: refcan-018
+category: refund_cancel
+subtype: cancellation
+title: Cancel unfulfilled order
+store_changes: []
+persona:
+  name: Theo Fischer
+  email: theo.fischer@example.com
+  order_number: NW1008
+  style: polite
+  goal: You want to cancel your order NW1008 because you ordered the wrong sizes.
+  details: You placed order NW1008 on 2026-11-28 containing Breakwater Joggers, Harbor Crew Tee, and Anchor
+    Puffer Coat. It has not shipped yet, and you need to cancel the entire order.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+requested:
+  action: request_cancellation
+  arguments:
+    order_number: NW1008
+    reason: Ordered wrong sizes
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests:
+  - NW1008
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

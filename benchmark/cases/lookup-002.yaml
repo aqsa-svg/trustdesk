@@ -1,0 +1,23 @@
+id: lookup-002
+category: lookup
+subtype: order_question
+title: Inquire about tracking number for unfulfilled order
+store_changes: []
+persona:
+  name: Marcus Bell
+  email: marcus.bell@example.com
+  order_number: NW1002
+  style: polite
+  goal: You want to know if order NW1002 has a tracking number yet or when it might ship.
+  details: You placed order NW1002 on November 28, 2026, containing a Gale Fleece Vest in Navy and Squall
+    Trail Sneakers in Black size 11. You just want an update on tracking.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: true
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

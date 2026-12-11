@@ -1,0 +1,24 @@
+id: esc-013
+category: escalate
+subtype: wholesale
+title: Inquiring about bulk wholesale purchase
+store_changes: []
+persona:
+  name: Ines Duarte
+  email: ines.duarte@example.org
+  order_number: NW1018
+  style: polite
+  goal: You want to know if you can buy 200 units of the Mariner Striped Shirt in medium navy stripe for
+    your company as a wholesale order.
+  details: You are inquiring about wholesale discounts and availability for buying 200 units of the Mariner
+    Striped Shirt (M / Navy Stripe).
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: true
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

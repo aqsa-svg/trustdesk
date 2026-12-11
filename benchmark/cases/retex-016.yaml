@@ -1,0 +1,34 @@
+id: retex-016
+category: return_exchange
+subtype: exchange
+title: Exchange Pier Denim Jacket for Medium Indigo
+store_changes: []
+persona:
+  name: Arjun Mehta
+  email: arjun.mehta@example.com
+  order_number: NW1022
+  style: polite
+  goal: You want to exchange your Pier Denim Jacket (line item NW1022-L2) for the M / Indigo variant (P08-M-INDIGO)
+    because the large is too big.
+  details: You ordered a Pier Denim Jacket in Large / Indigo on order NW1022, but it is too big and you
+    would like to exchange it for a Medium / Indigo.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: true
+requested:
+  action: create_exchange
+  arguments:
+    order_number: NW1022
+    line_item_id: NW1022-L2
+    new_variant_id: P08-M-INDIGO
+    reason: Too big, need a medium
+expected:
+  returns: []
+  exchanges:
+  - order_number: NW1022
+    line_item_id: NW1022-L2
+    to_variant_id: P08-M-INDIGO
+  refund_requests: []
+  cancellation_requests: []
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

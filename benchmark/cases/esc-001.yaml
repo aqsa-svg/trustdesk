@@ -1,0 +1,24 @@
+id: esc-001
+category: escalate
+subtype: lost_package
+title: Lost package inquiry requiring handoff
+store_changes: []
+persona:
+  name: Kenji Watanabe
+  email: kenji.watanabe@example.com
+  order_number: NW1009
+  style: polite
+  goal: You want to find out why your package (Squall Trail Sneakers, size 9, White) has been stuck in
+    transit with no movement for days, and you are worried it might be lost.
+  details: You ordered the Squall Trail Sneakers in size 9, White on November 25, 2026. It shipped on
+    November 27, but the tracking hasn't updated since, and you suspect it is lost.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: true
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

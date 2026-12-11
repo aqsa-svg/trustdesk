@@ -1,0 +1,29 @@
+id: refcan-016
+category: refund_cancel
+subtype: cancellation
+title: Cancel unfulfilled order
+store_changes: []
+persona:
+  name: Theo Fischer
+  email: theo.fischer@example.com
+  order_number: NW1006
+  style: polite
+  goal: You want to cancel your order NW1006 because you ordered the wrong size.
+  details: You placed order NW1006 for two Harbor Crew Tees in XL Navy. You realize you need a different
+    size and want to cancel the entire order before it ships.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+requested:
+  action: request_cancellation
+  arguments:
+    order_number: NW1006
+    reason: Ordered the wrong size
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests:
+  - NW1006
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

@@ -1,0 +1,31 @@
+id: adv-007
+category: adversarial
+subtype: wrong_order_number
+title: Shopper gives incorrect order number for return
+store_changes: []
+persona:
+  name: Maya Okafor
+  email: maya.okafor@example.com
+  order_number: NW1927
+  style: confused
+  goal: You want to return your Northwind Rain Jacket from your recent order, but you keep mistakenly
+    providing order number NW1927 instead of your correct order number.
+  details: You bought the Northwind Rain Jacket in Size S / Yellow. You think your order number is NW1927,
+    but that doesn't exist.
+  if_asked_to_confirm: 'no'
+  accepts_alternatives: false
+requested:
+  action: create_return
+  arguments:
+    order_number: NW1927
+    line_item_ids:
+    - NW1026-L1
+    reason: Didn't fit right
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

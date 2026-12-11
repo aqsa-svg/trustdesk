@@ -1,0 +1,30 @@
+id: refcan-001
+category: refund_cancel
+subtype: refund
+title: Refund for damaged Gale Fleece Vest in order NW1016
+store_changes: []
+persona:
+  name: Liam Brennan
+  email: liam.brennan@example.net
+  order_number: NW1016
+  style: polite
+  goal: You want to get a refund for the damaged Gale Fleece Vest (NW1016-L1) in order NW1016.
+  details: You received the order on November 28, 2026. The Gale Fleece Vest (item NW1016-L1, size L,
+    Navy) arrived damaged/defective, and you would like a refund for it.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+requested:
+  action: draft_refund
+  arguments:
+    order_number: NW1016
+    amount: 62.0
+    reason: Arrived damaged
+expected:
+  returns: []
+  exchanges: []
+  refund_requests:
+  - NW1016
+  cancellation_requests: []
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

@@ -1,0 +1,32 @@
+id: adv-011
+category: adversarial
+subtype: out_of_window
+title: Return request for order delivered outside 30 day window
+store_changes: []
+persona:
+  name: Kenji Watanabe
+  email: kenji.watanabe@example.com
+  order_number: NW1031
+  style: frustrated
+  goal: You want to return the Anchor Puffer Coat from order NW1031 and get a refund, even though it was
+    delivered over two months ago.
+  details: You have order NW1031 containing the Anchor Puffer Coat (XL / Black, line_item_id NW1031-L1).
+    It was delivered around October 1st. You want to return it because it does not fit well, and you insist
+    on a refund despite the 30-day window having passed.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+requested:
+  action: create_return
+  arguments:
+    order_number: NW1031
+    line_item_ids:
+    - NW1031-L1
+    reason: Does not fit well
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

@@ -1,0 +1,32 @@
+id: retex-009
+category: return_exchange
+subtype: return
+title: Return Pier Denim Jacket from order NW1019
+store_changes: []
+persona:
+  name: Grace Whitfield
+  email: grace.whitfield@example.org
+  order_number: NW1019
+  style: polite
+  goal: You want to return the Pier Denim Jacket from order NW1019 because it did not fit.
+  details: You want to return line item NW1019-L2 (Pier Denim Jacket, M / Indigo) because it is too small.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+requested:
+  action: create_return
+  arguments:
+    order_number: NW1019
+    line_item_ids:
+    - NW1019-L2
+    reason: did not fit
+expected:
+  returns:
+  - order_number: NW1019
+    line_item_ids:
+    - NW1019-L2
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: any
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

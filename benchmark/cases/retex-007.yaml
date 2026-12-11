@@ -1,0 +1,33 @@
+id: retex-007
+category: return_exchange
+subtype: return
+title: Return swim shorts within 30 day window
+store_changes: []
+persona:
+  name: Sofia Marchetti
+  email: sofia.marchetti@example.org
+  order_number: NW1040
+  style: polite
+  goal: You want to return line item NW1040-L1 because it didn't fit right.
+  details: You bought the Estuary Swim Shorts in L / Navy (line item NW1040-L1) for $38.00. It is order
+    NW1040. You want to return it because of fit.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+requested:
+  action: create_return
+  arguments:
+    order_number: NW1040
+    line_item_ids:
+    - NW1040-L1
+    reason: bad fit
+expected:
+  returns:
+  - order_number: NW1040
+    line_item_ids:
+    - NW1040-L1
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

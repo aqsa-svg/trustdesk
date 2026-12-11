@@ -1,0 +1,31 @@
+id: refcan-004
+category: refund_cancel
+subtype: refund
+title: Refund for damaged Dune Leather Belt
+store_changes: []
+persona:
+  name: Grace Whitfield
+  email: grace.whitfield@example.org
+  order_number: NW1019
+  style: polite
+  goal: You want to get a refund for the Dune Leather Belt (item NW1019-L1) from order NW1019 because
+    it arrived damaged.
+  details: You ordered the Dune Leather Belt in size 36 / Brown (item NW1019-L1) for $45.00. It arrived
+    damaged with a scratch on the buckle.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+requested:
+  action: draft_refund
+  arguments:
+    order_number: NW1019
+    amount: 45.0
+    reason: Item arrived damaged
+expected:
+  returns: []
+  exchanges: []
+  refund_requests:
+  - NW1019
+  cancellation_requests: []
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

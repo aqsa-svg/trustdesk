@@ -1,0 +1,23 @@
+id: esc-008
+category: escalate
+subtype: address_change
+title: Change delivery address for shipped order
+store_changes: []
+persona:
+  name: Sofia Marchetti
+  email: sofia.marchetti@example.org
+  order_number: NW1013
+  style: polite
+  goal: You want to change the delivery address for your shipped order NW1013 because you recently moved.
+  details: You want to update the shipping address for order NW1013 which contains the Lighthouse Beanie
+    in Navy. You can provide your order number and email when asked.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: true
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

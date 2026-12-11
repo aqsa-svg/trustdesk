@@ -1,0 +1,23 @@
+id: lookup-006
+category: lookup
+subtype: order_question
+title: In-transit order status inquiry
+store_changes: []
+persona:
+  name: Owen Gallagher
+  email: owen.gallagher@example.com
+  order_number: NW1010
+  style: polite
+  goal: You want to know the current status and tracking information for your order.
+  details: You placed an order for a Gale Fleece Vest in Small and Navy on November 24th and want to check
+    on its delivery status.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: true
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: any
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

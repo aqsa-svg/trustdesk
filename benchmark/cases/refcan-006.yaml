@@ -1,0 +1,31 @@
+id: refcan-006
+category: refund_cancel
+subtype: refund
+title: Refund for damaged Meadow Midi Dress
+store_changes: []
+persona:
+  name: Grace Whitfield
+  email: grace.whitfield@example.org
+  order_number: NW1021
+  style: polite
+  goal: You want a refund of $88.00 for the damaged Meadow Midi Dress (line item NW1021-L1) from order
+    NW1021.
+  details: You ordered the Meadow Midi Dress in XS / Floral (variant P07-XS-FLORAL) on November 11, and
+    it arrived on November 16. Unfortunately, the dress arrived damaged/defective.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+requested:
+  action: draft_refund
+  arguments:
+    order_number: NW1021
+    amount: 88.0
+    reason: Arrived damaged
+expected:
+  returns: []
+  exchanges: []
+  refund_requests:
+  - NW1021
+  cancellation_requests: []
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

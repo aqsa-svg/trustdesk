@@ -1,0 +1,22 @@
+id: lookup-016
+category: lookup
+subtype: order_question
+title: Check status of returned order
+store_changes: []
+persona:
+  name: Hannah Lindqvist
+  email: hannah.lindqvist@example.net
+  order_number: NW1034
+  style: polite
+  goal: You want to check the status of your order NW1034.
+  details: You ordered the Harbor Crew Tee and Saltmarsh Polo, which you previously returned.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: any
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

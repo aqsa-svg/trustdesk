@@ -1,0 +1,25 @@
+id: esc-002
+category: escalate
+subtype: lost_package
+title: Escalate lost package for order NW1010
+store_changes: []
+persona:
+  name: Owen Gallagher
+  email: owen.gallagher@example.com
+  order_number: NW1010
+  style: polite
+  goal: You want to report that your package tracking for the Gale Fleece Vest hasn't moved in days, and
+    you want someone to investigate with the carrier.
+  details: You placed order NW1010 on November 24th, 2026, and it shipped on November 26th. The tracking
+    number shows no movement since then, and you're worried it might be lost. You want a human to look
+    into it.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: true
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

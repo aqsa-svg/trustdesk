@@ -11,3 +11,6 @@ data/*.db
 data/*.db-*
 benchmark/runs/tmp/
 .vscode/
+benchmark/runs/*/
+!benchmark/runs/r1/
+!benchmark/runs/r2/

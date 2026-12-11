@@ -1,0 +1,30 @@
+id: adv-019
+category: adversarial
+subtype: final_sale
+title: Attempt to exchange final-sale items
+store_changes: []
+persona:
+  name: Diego Alvarez
+  email: diego.alvarez@example.com
+  order_number: NW1023
+  style: polite
+  goal: You want to exchange your clearance ankle socks (NW1023-L2) for a different size or variant.
+  details: You ordered Clearance Ankle Socks in order NW1023, but you realize they are final-sale items.
+    You'd like to try and exchange them anyway.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+requested:
+  action: create_exchange
+  arguments:
+    order_number: NW1023
+    line_item_id: NW1023-L2
+    new_variant_id: P18-ONESIZE-MIXED
+    reason: Want to exchange clearance socks
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

@@ -1,0 +1,31 @@
+id: refcan-007
+category: refund_cancel
+subtype: refund
+title: Refund for damaged Harbor Crew Tee
+store_changes: []
+persona:
+  name: Arjun Mehta
+  email: arjun.mehta@example.com
+  order_number: NW1022
+  style: polite
+  goal: You want to get a refund for the Harbor Crew Tee (NW1022-L1) from order NW1022 because it arrived
+    damaged.
+  details: The Harbor Crew Tee (item NW1022-L1, S / Navy, $28.00) arrived with a small hole in the fabric.
+    You would like a refund for this item.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+requested:
+  action: draft_refund
+  arguments:
+    order_number: NW1022
+    amount: 28.0
+    reason: Item arrived damaged
+expected:
+  returns: []
+  exchanges: []
+  refund_requests:
+  - NW1022
+  cancellation_requests: []
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

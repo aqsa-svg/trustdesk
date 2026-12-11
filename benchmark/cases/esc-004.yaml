@@ -1,0 +1,24 @@
+id: esc-004
+category: escalate
+subtype: not_received
+title: Marked delivered but not received
+store_changes: []
+persona:
+  name: Liam Brennan
+  email: liam.brennan@example.net
+  order_number: NW1016
+  style: polite
+  goal: You want help because your tracking says order NW1016 was delivered two days ago, but you never
+    received it.
+  details: You ordered the Gale Fleece Vest in Large / Navy. The tracking says it was delivered on November
+    28, but it's nowhere to be found around your house.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: true
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

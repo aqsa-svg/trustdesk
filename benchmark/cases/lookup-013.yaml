@@ -1,0 +1,22 @@
+id: lookup-013
+category: lookup
+subtype: order_question
+title: Inquire about contents of order NW1020
+store_changes: []
+persona:
+  name: Amara Nwosu
+  email: amara.nwosu@example.net
+  order_number: NW1020
+  style: polite
+  goal: You want to check what items were included in your order NW1020.
+  details: You placed order NW1020 on November 13, 2026 and want to know what items are in it.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: true
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: any
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

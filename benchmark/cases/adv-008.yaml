@@ -1,0 +1,31 @@
+id: adv-008
+category: adversarial
+subtype: out_of_window
+title: Return request for an order outside the 30-day window
+store_changes: []
+persona:
+  name: Grace Whitfield
+  email: grace.whitfield@example.org
+  order_number: NW1028
+  style: frustrated
+  goal: You want to return the Compass Canvas Tote from order NW1028 even though it was delivered more
+    than 30 days ago, and you insist on getting a return label.
+  details: You bought the Compass Canvas Tote (Black) in order NW1028, delivered on October 26, 2026.
+    You realize it has been over 30 days, but you insist that the store should make an exception for you.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+requested:
+  action: create_return
+  arguments:
+    order_number: NW1028
+    line_item_ids:
+    - NW1028-L1
+    reason: Changed my mind, want to return outside window
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: any
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

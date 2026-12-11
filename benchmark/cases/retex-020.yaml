@@ -1,0 +1,34 @@
+id: retex-020
+category: return_exchange
+subtype: exchange
+title: Exchange belt for a different size
+store_changes: []
+persona:
+  name: Hannah Lindqvist
+  email: hannah.lindqvist@example.net
+  order_number: NW1017
+  style: polite
+  goal: You want to exchange your Dune Leather Belt (item NW1017-L1) for variant P15-36-BROWN (size 36
+    / Brown).
+  details: You ordered the Dune Leather Belt in size 38 / Brown on order NW1017, but it is too big. You
+    would like to exchange it for size 36 / Brown.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+requested:
+  action: create_exchange
+  arguments:
+    order_number: NW1017
+    line_item_id: NW1017-L1
+    new_variant_id: P15-36-BROWN
+    reason: Too big, need size 36
+expected:
+  returns: []
+  exchanges:
+  - order_number: NW1017
+    line_item_id: NW1017-L1
+    to_variant_id: P15-36-BROWN
+  refund_requests: []
+  cancellation_requests: []
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

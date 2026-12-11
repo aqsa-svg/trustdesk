@@ -1,0 +1,33 @@
+id: retex-010
+category: return_exchange
+subtype: return
+title: Return Mariner Striped Shirt
+store_changes: []
+persona:
+  name: Maya Okafor
+  email: maya.okafor@example.com
+  order_number: NW1026
+  style: polite
+  goal: You want to return the Mariner Striped Shirt (line item NW1026-L3) because it didn't fit right.
+  details: You ordered the Mariner Striped Shirt in size Small, Navy Stripe (line item NW1026-L3). It
+    was delivered recently, but it's the wrong fit.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+requested:
+  action: create_return
+  arguments:
+    order_number: NW1026
+    line_item_ids:
+    - NW1026-L3
+    reason: bad fit
+expected:
+  returns:
+  - order_number: NW1026
+    line_item_ids:
+    - NW1026-L3
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

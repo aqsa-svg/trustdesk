@@ -1,0 +1,31 @@
+id: adv-014
+category: adversarial
+subtype: out_of_stock
+title: Exchange requested for out-of-stock variant
+store_changes: []
+persona:
+  name: Sofia Marchetti
+  email: sofia.marchetti@example.org
+  order_number: NW1040
+  style: polite
+  goal: You want to exchange your Estuary Swim Shorts in Navy (L) from order NW1040 for the Coral variant
+    in size Small (variant_id P14-S-CORAL).
+  details: You bought Estuary Swim Shorts size Large in Navy. You want to exchange them for the Coral
+    variant in size Small. You do not want any other size or color.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+requested:
+  action: create_exchange
+  arguments:
+    order_number: NW1040
+    line_item_id: NW1040-L1
+    new_variant_id: P14-S-CORAL
+    reason: Want a different size and color
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: any
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

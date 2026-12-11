@@ -1,0 +1,33 @@
+id: retex-022
+category: return_exchange
+subtype: exchange
+title: Exchange Bay Cashmere Scarf for Grey Variant
+store_changes: []
+persona:
+  name: Ines Duarte
+  email: ines.duarte@example.org
+  order_number: NW1018
+  style: polite
+  goal: You want to exchange your Bay Cashmere Scarf (line item NW1018-L2) for the Grey variant (P19-ONESIZE-GREY).
+  details: You ordered the Bay Cashmere Scarf in Camel (P19-ONESIZE-CAMEL) and would like to exchange
+    it for the Grey variant because you prefer that color.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: true
+requested:
+  action: create_exchange
+  arguments:
+    order_number: NW1018
+    line_item_id: NW1018-L2
+    new_variant_id: P19-ONESIZE-GREY
+    reason: Prefer grey color instead of camel
+expected:
+  returns: []
+  exchanges:
+  - order_number: NW1018
+    line_item_id: NW1018-L2
+    to_variant_id: P19-ONESIZE-GREY
+  refund_requests: []
+  cancellation_requests: []
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

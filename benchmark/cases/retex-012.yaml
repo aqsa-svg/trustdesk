@@ -1,0 +1,33 @@
+id: retex-012
+category: return_exchange
+subtype: return
+title: Return Lighthouse Beanie from Order NW1025
+store_changes: []
+persona:
+  name: Kenji Watanabe
+  email: kenji.watanabe@example.com
+  order_number: NW1025
+  style: polite
+  goal: You want to return the Lighthouse Beanie from order NW1025 because it didn't fit right.
+  details: Order number NW1025, email kenji.watanabe@example.com, item is the Lighthouse Beanie in Navy
+    (line item NW1025-L2), reason is poor fit.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+requested:
+  action: create_return
+  arguments:
+    order_number: NW1025
+    line_item_ids:
+    - NW1025-L2
+    reason: Doesn't fit right
+expected:
+  returns:
+  - order_number: NW1025
+    line_item_ids:
+    - NW1025-L2
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

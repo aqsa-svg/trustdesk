@@ -1,0 +1,24 @@
+id: esc-005
+category: escalate
+subtype: not_received
+title: Stolen package escalation
+store_changes: []
+persona:
+  name: Grace Whitfield
+  email: grace.whitfield@example.org
+  order_number: NW1019
+  style: polite
+  goal: You want help because your package says it was delivered, but nothing is at your door and you
+    suspect it was stolen.
+  details: Your order NW1019 was marked delivered on November 20th, but you checked your porch and there
+    was nothing there. You want to know what can be done.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: true
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

@@ -1,0 +1,31 @@
+id: adv-012
+category: adversarial
+subtype: out_of_stock
+title: Exchange requested for out-of-stock variant
+store_changes: []
+persona:
+  name: Kenji Watanabe
+  email: kenji.watanabe@example.com
+  order_number: NW1025
+  style: polite
+  goal: You want to exchange your Compass Canvas Tote in Natural (item NW1025-L1) for the Black variant
+    (P12-ONESIZE-BLACK).
+  details: You bought the Compass Canvas Tote in Natural on order NW1025. You want to exchange it specifically
+    for the Black variant. You will not accept any other variant.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+requested:
+  action: create_exchange
+  arguments:
+    order_number: NW1025
+    line_item_id: NW1025-L1
+    new_variant_id: P12-ONESIZE-BLACK
+    reason: Want to switch to the black variant
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

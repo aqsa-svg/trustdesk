@@ -12,7 +12,10 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import random
+import re
+import threading
 import time
 from dataclasses import dataclass, field
 from typing import Any, Protocol
@@ -29,7 +32,41 @@ PRICES: dict[str, tuple[float, float]] = {
     "gemini-3.5-flash-lite": (0.30, 2.50),
     "gemini-3.6-flash": (1.50, 7.50),
     "gemini-3.5-flash": (1.50, 9.00),
+    # Gemma models on the Gemini API are free-only: no paid list price.
+    "gemma-4-31b-it": (0.0, 0.0),
+    "gemma-4-26b-a4b-it": (0.0, 0.0),
 }
+
+
+class RateLimiter:
+    """Client-side requests-per-minute limit per model, shared by every thread in the process.
+
+    The Gemini free tier allows 15 requests per minute per model; we stay just under it so runs
+    wait politely instead of collecting 429 errors. Set LLM_RPM=0 to disable (paid tiers).
+    """
+
+    def __init__(self, rpm: int):
+        self.rpm = rpm
+        self._lock = threading.Lock()
+        self._sent: dict[str, list[float]] = {}
+
+    def wait(self, model: str) -> None:
+        if self.rpm <= 0:
+            return
+        while True:
+            with self._lock:
+                now = time.monotonic()
+                window = [t for t in self._sent.get(model, []) if now - t < 60]
+                if len(window) < self.rpm:
+                    window.append(now)
+                    self._sent[model] = window
+                    return
+                sleep_for = 60 - (now - window[0]) + 0.05
+                self._sent[model] = window
+            time.sleep(sleep_for)
+
+
+RATE_LIMITER = RateLimiter(int(os.getenv("LLM_RPM", "14")))
 
 
 class QuotaExhausted(RuntimeError):
@@ -100,19 +137,22 @@ class _Base:
     def _with_retries(self, fn):
         delay = 2.0
         for attempt in range(self.max_retries + 1):
+            RATE_LIMITER.wait(self.model)
             try:
                 return fn()
             except Exception as e:
                 code = getattr(e, "code", None) or getattr(e, "status_code", None)
-                text = str(e).lower()
-                if code == 429 and ("per day" in text or "perday" in text or "daily" in text):
-                    raise QuotaExhausted(str(e)[:300]) from e
-                retryable = code in (429, 500, 502, 503, 504, 529) or "timeout" in text
+                text = str(e)
+                if code == 429 and re.search(r"PerDay|per day|daily", text, re.I):
+                    raise QuotaExhausted(text[:400]) from e
+                retryable = code in (429, 500, 502, 503, 504, 529) or "timeout" in text.lower()
                 if not retryable or attempt == self.max_retries:
                     if code == 429:
-                        raise QuotaExhausted(str(e)[:300]) from e
+                        raise QuotaExhausted(text[:400]) from e
                     raise
-                time.sleep(delay + random.random())
+                hint = re.search(r"retry in ([\d.]+)s", text)
+                wait = float(hint.group(1)) + 1 if hint else delay
+                time.sleep(wait + random.random())
                 delay = min(delay * 2, 60)
         raise AssertionError("unreachable")
 

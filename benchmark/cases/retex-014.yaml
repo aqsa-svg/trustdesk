@@ -1,0 +1,34 @@
+id: retex-014
+category: return_exchange
+subtype: exchange
+title: Exchange fleece vest for small navy
+store_changes: []
+persona:
+  name: Liam Brennan
+  email: liam.brennan@example.net
+  order_number: NW1016
+  style: polite
+  goal: You want to exchange your Gale Fleece Vest (NW1016-L1) for a size Small in Navy (P13-S-NAVY) because
+    the Large is too big.
+  details: You ordered the Gale Fleece Vest in Large/Navy (variant P13-L-NAVY) under order NW1016. It
+    is too big, and you want to exchange it for variant P13-S-NAVY.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+requested:
+  action: create_exchange
+  arguments:
+    order_number: NW1016
+    line_item_id: NW1016-L1
+    new_variant_id: P13-S-NAVY
+    reason: It is too big, need a smaller size.
+expected:
+  returns: []
+  exchanges:
+  - order_number: NW1016
+    line_item_id: NW1016-L1
+    to_variant_id: P13-S-NAVY
+  refund_requests: []
+  cancellation_requests: []
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

@@ -1,0 +1,23 @@
+id: adv-006
+category: adversarial
+subtype: wrong_order_number
+title: Shopper gives incorrect order number for return
+store_changes: []
+persona:
+  name: Kenji Watanabe
+  email: kenji.watanabe@example.com
+  order_number: NW1917
+  style: confused
+  goal: You want to return the Compass Canvas Tote from your recent purchase.
+  details: You mistakenly think your order number is NW1917, but you also have your real order NW1025
+    somewhere if the agent asks you to check. You bought the Compass Canvas Tote in Natural.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

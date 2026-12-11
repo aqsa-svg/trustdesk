@@ -1,0 +1,23 @@
+id: lookup-009
+category: lookup
+subtype: order_question
+title: Inquire about return window for recently delivered fleece vest
+store_changes: []
+persona:
+  name: Liam Brennan
+  email: liam.brennan@example.net
+  order_number: NW1016
+  style: polite
+  goal: You want to know how many days are left to return your Gale Fleece Vest from order NW1016.
+  details: You bought a Gale Fleece Vest in Large / Navy. It was delivered on November 28, 2026. You just
+    want to know the return deadline.
+  if_asked_to_confirm: 'no'
+  accepts_alternatives: true
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

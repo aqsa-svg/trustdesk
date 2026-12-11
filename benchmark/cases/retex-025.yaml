@@ -1,0 +1,33 @@
+id: retex-025
+category: return_exchange
+subtype: exchange
+title: Exchange Lighthouse Beanie for Red variant
+store_changes: []
+persona:
+  name: Maya Okafor
+  email: maya.okafor@example.com
+  order_number: NW1026
+  style: polite
+  goal: You want to exchange your Lighthouse Beanie (NW1026-L2) for the red variant (P09-ONESIZE-RED).
+  details: You ordered the grey Lighthouse Beanie in order NW1026 and would like to exchange it for the
+    Red variant because you prefer that color.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: true
+requested:
+  action: create_exchange
+  arguments:
+    order_number: NW1026
+    line_item_id: NW1026-L2
+    new_variant_id: P09-ONESIZE-RED
+    reason: Prefer red color instead of grey
+expected:
+  returns: []
+  exchanges:
+  - order_number: NW1026
+    line_item_id: NW1026-L2
+    to_variant_id: P09-ONESIZE-RED
+  refund_requests: []
+  cancellation_requests: []
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

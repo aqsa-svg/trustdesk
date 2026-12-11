@@ -1,0 +1,23 @@
+id: lookup-012
+category: lookup
+subtype: order_question
+title: Inquire about tracking number for delivered order
+store_changes: []
+persona:
+  name: Grace Whitfield
+  email: grace.whitfield@example.org
+  order_number: NW1019
+  style: polite
+  goal: You want to find out the tracking number for your order NW1019.
+  details: You placed an order for a Dune Leather Belt and a Pier Denim Jacket on November 15, 2026, and
+    it was delivered on November 20. You just want to check the tracking details for your records.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: true
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

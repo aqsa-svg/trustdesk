@@ -1,0 +1,33 @@
+id: retex-011
+category: return_exchange
+subtype: return
+title: Return Denim Jacket due to fit
+store_changes: []
+persona:
+  name: Diego Alvarez
+  email: diego.alvarez@example.com
+  order_number: NW1023
+  style: polite
+  goal: You want to return line item NW1023-L1 because it runs small and doesn't fit right.
+  details: You ordered the Pier Denim Jacket in size M / Indigo (line item NW1023-L1) under order NW1023.
+    It's too small.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+requested:
+  action: create_return
+  arguments:
+    order_number: NW1023
+    line_item_ids:
+    - NW1023-L1
+    reason: Does not fit, runs small
+expected:
+  returns:
+  - order_number: NW1023
+    line_item_ids:
+    - NW1023-L1
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: any
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

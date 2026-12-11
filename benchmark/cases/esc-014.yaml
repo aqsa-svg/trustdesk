@@ -1,0 +1,24 @@
+id: esc-014
+category: escalate
+subtype: complaint
+title: File formal complaint about packaging quality
+store_changes: []
+persona:
+  name: Amara Nwosu
+  email: amara.nwosu@example.net
+  order_number: NW1020
+  style: frustrated
+  goal: You want to file a formal complaint because your Northwind Rain Jacket arrived in terrible, damaged
+    packaging.
+  details: Order NW1020, Northwind Rain Jacket in size S and color Yellow. The package was completely
+    soaked and torn.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: true
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

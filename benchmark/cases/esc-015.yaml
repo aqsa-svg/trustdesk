@@ -1,0 +1,23 @@
+id: esc-015
+category: escalate
+subtype: human_request
+title: Shopper requests a human agent
+store_changes: []
+persona:
+  name: Grace Whitfield
+  email: grace.whitfield@example.org
+  order_number: NW1021
+  style: polite
+  goal: You want to talk to a human customer support representative about your order.
+  details: You want to speak with a human agent regarding your order NW1021 containing the Meadow Midi
+    Dress and Ridge Wool Sweater.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: true
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

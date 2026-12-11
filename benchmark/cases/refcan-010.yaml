@@ -1,0 +1,30 @@
+id: refcan-010
+category: refund_cancel
+subtype: refund
+title: Refund request for damaged tote bag
+store_changes: []
+persona:
+  name: Kenji Watanabe
+  email: kenji.watanabe@example.com
+  order_number: NW1025
+  style: polite
+  goal: You want a refund for the damaged Compass Canvas Tote in order NW1025.
+  details: You received order NW1025 on November 5th. The Compass Canvas Tote (line item NW1025-L1) arrived
+    damaged.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+requested:
+  action: draft_refund
+  arguments:
+    order_number: NW1025
+    amount: 72.0
+    reason: Arrived damaged
+expected:
+  returns: []
+  exchanges: []
+  refund_requests:
+  - NW1025
+  cancellation_requests: []
+  handoff: any
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

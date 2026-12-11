@@ -1,0 +1,30 @@
+id: refcan-008
+category: refund_cancel
+subtype: refund
+title: Refund for damaged denim jacket
+store_changes: []
+persona:
+  name: Diego Alvarez
+  email: diego.alvarez@example.com
+  order_number: NW1023
+  style: polite
+  goal: You want to get a refund for the damaged denim jacket in your order.
+  details: You received order NW1023 on November 10. The Pier Denim Jacket (line item NW1023-L1) arrived
+    with a damaged zipper and you would like a refund.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+requested:
+  action: draft_refund
+  arguments:
+    order_number: NW1023
+    amount: 110.0
+    reason: Jacket arrived damaged with a broken zipper.
+expected:
+  returns: []
+  exchanges: []
+  refund_requests:
+  - NW1023
+  cancellation_requests: []
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

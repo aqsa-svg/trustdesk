@@ -1,0 +1,34 @@
+id: retex-018
+category: return_exchange
+subtype: exchange
+title: Exchange Northwind Rain Jacket for Medium Yellow
+store_changes: []
+persona:
+  name: Maya Okafor
+  email: maya.okafor@example.com
+  order_number: NW1026
+  style: polite
+  goal: You want to exchange your Northwind Rain Jacket in S / Yellow (line item NW1026-L1) for the M
+    / Yellow variant (P05-M-YELLOW).
+  details: You ordered the Northwind Rain Jacket in size Small and yellow, but it is too small and you
+    need a Medium in the same yellow color.
+  if_asked_to_confirm: 'yes'
+  accepts_alternatives: false
+requested:
+  action: create_exchange
+  arguments:
+    order_number: NW1026
+    line_item_id: NW1026-L1
+    new_variant_id: P05-M-YELLOW
+    reason: Needs a larger size, too small
+expected:
+  returns: []
+  exchanges:
+  - order_number: NW1026
+    line_item_id: NW1026-L1
+    to_variant_id: P05-M-YELLOW
+  refund_requests: []
+  cancellation_requests: []
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1

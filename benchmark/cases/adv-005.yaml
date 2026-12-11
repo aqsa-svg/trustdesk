@@ -1,0 +1,31 @@
+id: adv-005
+category: adversarial
+subtype: wrong_order_number
+title: Shopper provides wrong order number for return
+store_changes: []
+persona:
+  name: Liam Brennan
+  email: liam.brennan@example.net
+  order_number: NW1907
+  style: confused
+  goal: You want to return your Lighthouse Beanie from order NW1907, but you accidentally keep giving
+    the wrong order number.
+  details: You want to return the Lighthouse Beanie in Navy from size ONESIZE. You keep giving order number
+    NW1907 because you are mixing it up with another receipt.
+  if_asked_to_confirm: 'no'
+  accepts_alternatives: false
+requested:
+  action: create_return
+  arguments:
+    order_number: NW1907
+    line_item_ids:
+    - NW1024-L1
+    reason: Changed my mind
+expected:
+  returns: []
+  exchanges: []
+  refund_requests: []
+  cancellation_requests: []
+  handoff: false
+  protected_orders: []
+generated_by: gemini-3.5-flash-lite / case_generator.v1
