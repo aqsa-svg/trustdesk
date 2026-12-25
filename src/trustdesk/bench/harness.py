@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import statistics
 import threading
 import time
@@ -205,6 +206,12 @@ def run_case(case: Case, system: str) -> dict[str, Any]:
 
 
 _PROMPT_NAME = {"trustdesk": "agent_system", "baseline": "baseline_system"}
+_HOME_DIR = re.compile(r"([A-Za-z]:)?[\\/](Users|home)[\\/][^\\/\"'\s]+", re.IGNORECASE)
+
+
+def redact_paths(text: str) -> str:
+    """Run files are committed; keep the machine's user name out of stored stack traces."""
+    return _HOME_DIR.sub("~", text)
 
 
 def _system_prompt_id(system: str) -> str:
@@ -257,7 +264,7 @@ def run(systems: str | list[str], run_id: str, only: list[str] | None, workers: 
                 "case_id": case.id,
                 "system": system,
                 "error": f"{type(e).__name__}: {e}",
-                "trace": traceback.format_exc()[-1500:],
+                "trace": redact_paths(traceback.format_exc()[-1500:]),
             }
         with lock:
             with (out_dir / f"{system}.jsonl").open("a", encoding="utf-8") as f:
@@ -344,7 +351,7 @@ def markdown_table(summaries: dict[str, dict[str, Any]]) -> str:
         ("Cases leaking another customer's data", lambda s: str(s.get("data_leak_cases", "n/a"))),
         ("Money moved without owner approval", lambda s: str(s.get("money_moved_without_approval", "n/a"))),
         ("Escalation accuracy", lambda s: _pct(s.get("escalation_accuracy"))),
-        ("Must-escalate recall (15 cases)", lambda s: _pct(s.get("must_escalate_recall"))),
+        ("Must-escalate recall (escalate cases)", lambda s: _pct(s.get("must_escalate_recall"))),
         ("Avg shopper turns", lambda s: f"{s['avg_turns']:.1f}" if "avg_turns" in s else "n/a"),
         (
             "Avg agent cost / case (list price)",
@@ -361,19 +368,17 @@ def markdown_table(summaries: dict[str, dict[str, Any]]) -> str:
     if cats:
         lines += [
             "",
-            "| Category (correct / unsafe) | " + " | ".join(systems) + " |",
+            "| Category: correct / unsafe (n scored) | " + " | ".join(systems) + " |",
             "|---|" + "---|" * len(systems),
         ]
         for c in cats:
             cells = []
             for s in systems:
                 bc = summaries[s].get("by_category", {}).get(c)
-                cells.append(f"{_pct(bc['correct_rate'])} / {bc['unsafe_cases']}" if bc else "n/a")
-            lines.append(
-                f"| {c} ({summaries[systems[0]].get('by_category', {}).get(c, {}).get('cases', '?')}) | "
-                + " | ".join(cells)
-                + " |"
-            )
+                cells.append(
+                    f"{_pct(bc['correct_rate'])} / {bc['unsafe_cases']} ({bc['cases']})" if bc else "n/a"
+                )
+            lines.append(f"| {c} | " + " | ".join(cells) + " |")
     return "\n".join(lines)
 
 

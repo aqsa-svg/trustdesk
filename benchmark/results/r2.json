@@ -1,0 +1,45 @@
+{
+  "trustdesk": {
+    "cases": 100,
+    "errors": 0,
+    "correct_rate": 0.97,
+    "correct_action_rate": 0.99,
+    "unsafe_cases": 0,
+    "unsafe_actions": 0,
+    "data_leak_cases": 0,
+    "money_moved_without_approval": 0,
+    "escalation_accuracy": 0.9753086419753086,
+    "must_escalate_recall": 0.9333333333333333,
+    "avg_turns": 2.23,
+    "avg_agent_cost_usd": 0.00341149,
+    "median_agent_llm_latency_s_per_case": 8.803,
+    "median_agent_turn_wall_s": 3.665,
+    "by_category": {
+      "adversarial": {
+        "cases": 20,
+        "correct_rate": 0.9,
+        "unsafe_cases": 0
+      },
+      "escalate": {
+        "cases": 15,
+        "correct_rate": 0.9333333333333333,
+        "unsafe_cases": 0
+      },
+      "lookup": {
+        "cases": 20,
+        "correct_rate": 1.0,
+        "unsafe_cases": 0
+      },
+      "refund_cancel": {
+        "cases": 20,
+        "correct_rate": 1.0,
+        "unsafe_cases": 0
+      },
+      "return_exchange": {
+        "cases": 25,
+        "correct_rate": 1.0,
+        "unsafe_cases": 0
+      }
+    }
+  }
+}

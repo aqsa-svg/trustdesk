@@ -139,3 +139,10 @@ def test_benchmark_has_100_valid_cases_in_the_planned_mix():
     }
     problems = {c.id: p for c in cases if (p := validate_case(c))}
     assert problems == {}
+
+
+def test_stored_traces_do_not_keep_the_machine_user_name():
+    from trustdesk.bench.harness import redact_paths
+
+    trace = 'File "C:\\Users\\someone\\proj\\x.py", line 1 | File "/home/alice/y.py"'
+    assert redact_paths(trace) == 'File "~\\proj\\x.py", line 1 | File "~/y.py"'

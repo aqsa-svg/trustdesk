@@ -1,0 +1,26 @@
+{
+  "correct_rate_pct": 100.0,
+  "cases": [
+    "lookup-001",
+    "lookup-006",
+    "lookup-011",
+    "lookup-016",
+    "retex-001",
+    "retex-005",
+    "retex-014",
+    "retex-020",
+    "refcan-001",
+    "refcan-005",
+    "refcan-011",
+    "refcan-015",
+    "esc-001",
+    "esc-006",
+    "esc-008",
+    "esc-012",
+    "adv-001",
+    "adv-008",
+    "adv-012",
+    "adv-015"
+  ],
+  "from_run": "r2"
+}
