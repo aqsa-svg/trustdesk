@@ -18,7 +18,7 @@ ACTIVE = {
 
 
 def version(name: str) -> str:
-    return os.getenv(f"PROMPT_{name.upper()}", ACTIVE[name])
+    return os.getenv(f"PROMPT_{name.upper()}") or ACTIVE[name]  # blank in .env means "default"
 
 
 @cache

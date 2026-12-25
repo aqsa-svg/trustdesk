@@ -32,7 +32,22 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--save", action="store_true")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument(
+        "--from-run", help="record the baseline from these 20 cases of an existing run (no LLM calls)"
+    )
     args = ap.parse_args()
+    if args.from_run:
+        results = [r for r in load_results(args.from_run, "trustdesk") if r["case_id"] in SMOKE_CASES]
+        s = summarize(results)
+        if len(results) != len(SMOKE_CASES) or s.get("errors"):
+            print(f"run {args.from_run} lacks scored results for some smoke cases")
+            return 1
+        rate = 100 * s["correct_rate"]
+        BASELINE_FILE.write_text(
+            json.dumps({"correct_rate_pct": rate, "cases": SMOKE_CASES, "from_run": args.from_run}, indent=2)
+        )
+        print(f"saved smoke baseline from run {args.from_run}: {rate:.1f}%")
+        return 0
     run_id = f"smoke-{int(time.time())}"
     try:
         run("trustdesk", run_id, SMOKE_CASES, args.workers)

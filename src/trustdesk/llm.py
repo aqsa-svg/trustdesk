@@ -126,6 +126,15 @@ def _merge_user_texts(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return out
 
 
+_NETWORK_ERRORS = ("ConnectError", "ConnectTimeout", "ReadTimeout", "WriteTimeout", "RemoteProtocolError")
+
+
+def _is_network_error(e: BaseException) -> bool:
+    """Transient transport failures (DNS, dropped connection, timeout), whatever the HTTP library."""
+    names = {cls.__name__ for cls in type(e).__mro__}
+    return bool(names & set(_NETWORK_ERRORS)) or isinstance(e, TimeoutError | ConnectionError)
+
+
 class _Base:
     provider = "base"
 
@@ -145,7 +154,7 @@ class _Base:
                 text = str(e)
                 if code == 429 and re.search(r"PerDay|per day|daily", text, re.I):
                     raise QuotaExhausted(text[:400]) from e
-                retryable = code in (429, 500, 502, 503, 504, 529) or "timeout" in text.lower()
+                retryable = code in (429, 500, 502, 503, 504, 529) or _is_network_error(e)
                 if not retryable or attempt == self.max_retries:
                     if code == 429:
                         raise QuotaExhausted(text[:400]) from e

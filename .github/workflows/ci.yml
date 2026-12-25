@@ -9,11 +9,11 @@ jobs:
   lint-and-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
         with:
           python-version: "3.12"
-      - run: uv sync
+      - run: uv sync --locked
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest
@@ -31,16 +31,16 @@ jobs:
       AGENT_MODEL: gemini-3.5-flash-lite
       SHOPPER_MODEL: gemma-4-31b-it
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Skip when the API key secret is missing
         id: key
         run: |
           if [ -z "$GEMINI_API_KEY" ]; then echo "present=false" >> "$GITHUB_OUTPUT"; echo "::warning::GEMINI_API_KEY secret not set; skipping benchmark smoke test"; else echo "present=true" >> "$GITHUB_OUTPUT"; fi
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v10
         if: steps.key.outputs.present == 'true'
         with:
           python-version: "3.12"
       - if: steps.key.outputs.present == 'true'
-        run: uv sync
+        run: uv sync --locked
       - if: steps.key.outputs.present == 'true'
         run: uv run python -m trustdesk.bench.smoke
